@@ -79,6 +79,21 @@ Keep `data/costs.json` out of git. Copy it to the server that runs `db:seed` if 
 - **Limits and history.** Visitors who aren't signed in get `CHAT_ANON_LIMIT` questions an hour (keyed by a salted hash of the IP; raw IPs are never stored) and nothing is saved. Signed-in members' threads are saved in `chat_threads` / `chat_messages` and restored on `/learn`.
 - **Eval.** `evals/chat-eval.json` has 10 questions that must be answered with a citation and 10 that must be redirected, declined, or treated as emergencies. `npm run chat:eval` grades the configured model (no banned words, no dose amounts, right citations or notices). Unit tests run the safety routing for all 20 offline. With Claude connected, a full run is about 20 API calls.
 
+## Member tracker
+
+Signed-in members (magic link at `/signin`) get `/app`:
+
+- **Today**: day N of the 30-day cycle (counted from the earliest active start date), today's doses with one-tap Log/Skip, and a 15-second check-in. A dose logged more than 2 hours after its time is marked late.
+- **Protocol**: add catalog products or custom items. The dose field is "As written on your prescription"; novari never suggests a dose.
+- **Log**: everything logged, plus manual measurements.
+- **Insights**: 30/60/90-day charts of check-in scores and measurements with start/stop markers, and a before/after card labeled as the member's own data, not evidence of effect.
+- **30-day check-in** (`/app/check-in`) and a printable **summary** (`/app/summary`, "Save as PDF" uses the browser print dialog).
+- **Settings**: profile, time zone, text reminders, CSV export (`/api/export`), and account deletion.
+
+**Texts.** Members add a mobile number (consent wording shown beside it, time and version saved) and get dose and check-in reminders. They reply `1`/`2` or five numbers and the log updates. Setup, privacy and the GHL steps: `docs/sms-reminders.md`. Until GHL is connected, `REMINDER_PROVIDER=console` prints texts to the server log.
+
+**Health sync.** `POST /api/metrics/batch` takes up to 500 records, idempotent on (user, type, recordedAt, source), with a session cookie or `Authorization: Bearer <session token>`. Spec for the future app: `docs/mobile-sync.md`.
+
 ## Cost data safety
 
 `lib/catalog/repo.ts` selects public columns explicitly and returns the types in `lib/catalog/public.ts`, which have no cost fields. `tests/unit/no-cost-leak.test.ts` fails if a cost field name appears in pages, components, the committed seed, client bundles or prerendered pages (run `npm run build` first to include the last two). The Playwright suite also checks live HTML and RSC payloads.

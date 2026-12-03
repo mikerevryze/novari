@@ -5,7 +5,7 @@ import { footerLinks, siteMeta, support } from "@/lib/copy/site";
 
 export function Footer() {
   return (
-    <footer className="surface-dark bg-midnight text-paper">
+    <footer className="print:hidden surface-dark bg-midnight text-paper">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-4">
         <div className="md:col-span-2">
           <Logo variant="dark" size={32} />

@@ -5,7 +5,7 @@ import { nav } from "@/lib/copy/site";
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur">
+    <header className="print:hidden sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
         <Link href="/" aria-label="novari home" className="rounded-button">
           <Logo size={28} />

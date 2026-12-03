@@ -1,5 +1,6 @@
 import {
-  boolean, customType, index, integer, jsonb, pgEnum, pgTable, primaryKey, serial, text, timestamp, uniqueIndex,
+  boolean, customType, date, doublePrecision, index, integer, jsonb, pgEnum, pgTable, primaryKey, serial, smallint, text, timestamp,
+  uniqueIndex,
 } from "drizzle-orm/pg-core";
 
 // ---------- catalog (phase 2) ----------
@@ -112,6 +113,16 @@ export const users = pgTable("user", {
   state: text("state"),
   marketingOptIn: boolean("marketing_opt_in").notNull().default(false),
   createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+  /** IANA time zone, used to schedule reminders and decide what "today" is. */
+  timezone: text("timezone").notNull().default("America/New_York"),
+  /** E.164 mobile number for text reminders, for example +15125550100. */
+  phone: text("phone").unique(),
+  smsEnabled: boolean("sms_enabled").notNull().default(false),
+  /** When the member agreed to texts and which consent wording they saw. */
+  smsConsentAt: timestamp("sms_consent_at", { mode: "date" }),
+  smsConsentVersion: text("sms_consent_version"),
+  /** Local time ("20:00") for the daily check-in text. */
+  checkInTime: text("check_in_time").notNull().default("20:00"),
 });
 
 export const accounts = pgTable(
@@ -226,4 +237,107 @@ export const chatMessages = pgTable(
     createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
   },
   (t) => [index("chat_messages_thread_idx").on(t.threadId)],
+);
+
+// ---------- tracker (phase 5) ----------
+
+export const protocolStatus = pgEnum("protocol_status", ["active", "paused", "ended"]);
+export const doseStatus = pgEnum("dose_status", ["taken", "skipped", "late"]);
+export const logSource = pgEnum("log_source", ["app", "sms"]);
+export const checkInKind = pgEnum("check_in_kind", ["daily", "day30"]);
+export const metricType = pgEnum("metric_type", [
+  "sleep_minutes", "resting_hr", "hrv", "steps", "weight", "workout_minutes", "body_fat",
+]);
+export const metricSource = pgEnum("metric_source", ["manual", "apple_health", "health_connect"]);
+
+/** What a member takes. productId is null for things bought elsewhere. Novari never sets doseLabel. */
+export const protocolItems = pgTable(
+  "protocol_items",
+  {
+    id: text("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+    userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    productId: integer("product_id").references(() => products.id, { onDelete: "set null" }),
+    customName: text("custom_name"),
+    /** Free text the member copies from their prescription label. */
+    doseLabel: text("dose_label").notNull(),
+    /** 0 = Sunday ... 6 = Saturday. */
+    daysOfWeek: smallint("days_of_week").array().notNull(),
+    /** Local times, "HH:MM". */
+    times: text("times").array().notNull(),
+    startDate: date("start_date").notNull(),
+    endDate: date("end_date"),
+    status: protocolStatus("status").notNull().default("active"),
+    createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+  },
+  (t) => [index("protocol_items_user_idx").on(t.userId)],
+);
+
+export const doseLogs = pgTable(
+  "dose_logs",
+  {
+    id: serial("id").primaryKey(),
+    protocolItemId: text("protocol_item_id").notNull().references(() => protocolItems.id, { onDelete: "cascade" }),
+    userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    scheduledFor: timestamp("scheduled_for", { mode: "date", withTimezone: true }).notNull(),
+    takenAt: timestamp("taken_at", { mode: "date", withTimezone: true }),
+    status: doseStatus("status").notNull(),
+    note: text("note"),
+    source: logSource("source").notNull().default("app"),
+  },
+  (t) => [uniqueIndex("dose_logs_slot_idx").on(t.protocolItemId, t.scheduledFor), index("dose_logs_user_idx").on(t.userId)],
+);
+
+export const checkIns = pgTable(
+  "check_ins",
+  {
+    id: serial("id").primaryKey(),
+    userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    /** The member's local date. */
+    date: date("date").notNull(),
+    kind: checkInKind("kind").notNull().default("daily"),
+    energy: smallint("energy").notNull(),
+    sleepQuality: smallint("sleep_quality").notNull(),
+    recovery: smallint("recovery").notNull(),
+    mood: smallint("mood").notNull(),
+    soreness: smallint("soreness").notNull(),
+    note: text("note"),
+    /** Extra answers on the day-30 form. */
+    extra: jsonb("extra").$type<Record<string, string>>(),
+    source: logSource("source").notNull().default("app"),
+    createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("check_ins_day_idx").on(t.userId, t.date, t.kind)],
+);
+
+export const metrics = pgTable(
+  "metrics",
+  {
+    id: serial("id").primaryKey(),
+    userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    type: metricType("type").notNull(),
+    value: doublePrecision("value").notNull(),
+    unit: text("unit").notNull(),
+    recordedAt: timestamp("recorded_at", { mode: "date", withTimezone: true }).notNull(),
+    source: metricSource("source").notNull().default("manual"),
+  },
+  (t) => [uniqueIndex("metrics_idem_idx").on(t.userId, t.type, t.recordedAt, t.source)],
+);
+
+/**
+ * Reminder texts we sent. slotKey makes each reminder send once; `refs` lets an inbound reply
+ * ("1", "2", "4 3 5 4 2") be matched to the reminder it answers. Bodies never name products.
+ */
+export const smsReminders = pgTable(
+  "sms_reminders",
+  {
+    id: serial("id").primaryKey(),
+    userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    kind: text("kind", { enum: ["dose", "check_in"] }).notNull(),
+    slotKey: text("slot_key").notNull(),
+    refs: jsonb("refs").$type<{ protocolItemId: string; scheduledFor: string }[]>().notNull().default([]),
+    providerMessageId: text("provider_message_id"),
+    sentAt: timestamp("sent_at", { mode: "date", withTimezone: true }).notNull().defaultNow(),
+    answeredAt: timestamp("answered_at", { mode: "date", withTimezone: true }),
+  },
+  (t) => [uniqueIndex("sms_reminders_slot_idx").on(t.userId, t.slotKey)],
 );
