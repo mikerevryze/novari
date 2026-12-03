@@ -1,8 +1,70 @@
 import type { Metadata } from "next";
-import { PlaceholderPage } from "@/components/PlaceholderPage";
+import Link from "next/link";
+import { Suspense } from "react";
+import { CategoryTabs } from "@/components/catalog/CategoryTabs";
+import { ProductCard } from "@/components/catalog/ProductCard";
+import { StatePicker } from "@/components/catalog/StatePicker";
+import { getCategories, getProducts } from "@/lib/catalog/repo";
+import { shopCopy } from "@/lib/copy/catalog";
+import { DISCLAIMERS } from "@/lib/compliance";
 
-export const metadata: Metadata = { title: "Shop", description: "Browse options for recovery, sleep, energy, longevity, weight, and hormones." };
+export const metadata: Metadata = { title: shopCopy.title, description: shopCopy.description };
 
-export default function ShopPage() {
-  return <PlaceholderPage label="Shop" title="The catalog, filtered by your state." body="Pick your state and see what a provider can prescribe where you live." phase={2} />;
+export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
+  const categories = await getCategories();
+  return (
+    <section className="mx-auto max-w-6xl px-4 py-10">
+      <p className="label text-slate">Shop</p>
+      <h1 className="mt-2 text-3xl md:text-4xl">{shopCopy.heading}</h1>
+      <p className="mt-3 max-w-2xl text-slate">{shopCopy.intro}</p>
+      <div className="mt-6">
+        <StatePicker prompt />
+      </div>
+      <div className="mt-8">
+        <CategoryTabs categories={categories} active={null} />
+      </div>
+      <Suspense fallback={<GridSkeleton />}>
+        <FilteredGrid searchParams={searchParams} />
+      </Suspense>
+      <p className="mt-10 text-sm text-slate">{DISCLAIMERS.product}</p>
+    </section>
+  );
+}
+
+async function FilteredGrid({ searchParams }: { searchParams: PageProps<"/shop">["searchParams"] }) {
+  const { goal } = await searchParams;
+  const goalTag = typeof goal === "string" ? goal : null;
+  const [products, categories] = await Promise.all([getProducts(), getCategories()]);
+  const filtered = goalTag ? products.filter((p) => p.goalTags.includes(goalTag as never)) : products;
+
+  return (
+    <>
+      {goalTag && (
+        <p className="mt-6 font-mono text-sm">
+          {String(filtered.length).padStart(2, "0")} options for {goalTag.replace("_", " ")} ·{" "}
+          <Link href="/shop" className="underline">Show all</Link>
+        </p>
+      )}
+      {categories.map((c) => {
+        const items = filtered.filter((p) => p.categorySlug === c.slug);
+        if (!items.length) return null;
+        return (
+          <section key={c.slug} aria-labelledby={`cat-${c.slug}`} className="mt-10">
+            <h2 id={`cat-${c.slug}`} className="text-xl md:text-2xl">
+              {c.name} <span className="font-mono text-base font-medium text-slate">{items.length}</span>
+            </h2>
+            <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {items.map((p) => (
+                <ProductCard key={p.slug} product={p} />
+              ))}
+            </ul>
+          </section>
+        );
+      })}
+    </>
+  );
+}
+
+function GridSkeleton() {
+  return <div className="mt-10 h-64 rounded-card border border-line bg-paper" aria-hidden="true" />;
 }

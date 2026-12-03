@@ -1,0 +1,4109 @@
+{
+  "generatedAt": "2026-12-03T02:39:38.427Z",
+  "categories": [
+    {
+      "slug": "weight",
+      "name": "Weight",
+      "goalTags": [
+        "weight"
+      ],
+      "sortOrder": 1
+    },
+    {
+      "slug": "recovery",
+      "name": "Recovery and repair",
+      "goalTags": [
+        "recovery"
+      ],
+      "sortOrder": 2
+    },
+    {
+      "slug": "growth-hormone",
+      "name": "Growth hormone support",
+      "goalTags": [
+        "recovery",
+        "longevity"
+      ],
+      "sortOrder": 3
+    },
+    {
+      "slug": "energy-longevity",
+      "name": "Energy and longevity",
+      "goalTags": [
+        "energy",
+        "longevity"
+      ],
+      "sortOrder": 4
+    },
+    {
+      "slug": "focus-sleep",
+      "name": "Focus and sleep",
+      "goalTags": [
+        "focus",
+        "sleep"
+      ],
+      "sortOrder": 5
+    },
+    {
+      "slug": "sexual-health",
+      "name": "Sexual health",
+      "goalTags": [
+        "sexual_health"
+      ],
+      "sortOrder": 6
+    },
+    {
+      "slug": "hair",
+      "name": "Hair",
+      "goalTags": [
+        "hair"
+      ],
+      "sortOrder": 7
+    },
+    {
+      "slug": "mens-hormones",
+      "name": "Men's hormones",
+      "goalTags": [
+        "hormones"
+      ],
+      "sortOrder": 8
+    },
+    {
+      "slug": "womens-hormones",
+      "name": "Women's hormones",
+      "goalTags": [
+        "hormones"
+      ],
+      "sortOrder": 9
+    }
+  ],
+  "products": [
+    {
+      "slug": "semaglutide-sublingual-microdose",
+      "name": "Semaglutide sublingual microdose",
+      "categorySlug": "weight",
+      "summary": "A lower-dose semaglutide drop taken under the tongue.",
+      "form": "sublingual",
+      "supplyNote": "4-week supply",
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [
+        "glp-1-panel"
+      ],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "weight"
+      ],
+      "supplier": "a",
+      "intakeSku": "semaglutide-sublingual-microdose",
+      "variants": [
+        {
+          "slug": "1-bottle",
+          "label": "1 bottle",
+          "price": 14900
+        }
+      ]
+    },
+    {
+      "slug": "semaglutide-sublingual",
+      "name": "Semaglutide sublingual",
+      "categorySlug": "weight",
+      "summary": "Semaglutide taken as a drop under the tongue.",
+      "form": "sublingual",
+      "supplyNote": "4-week supply",
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [
+        "glp-1-panel"
+      ],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "weight"
+      ],
+      "supplier": "a",
+      "intakeSku": "semaglutide-sublingual",
+      "variants": [
+        {
+          "slug": "1-bottle",
+          "label": "1 bottle",
+          "price": 21900
+        }
+      ]
+    },
+    {
+      "slug": "semaglutide-injectable-microdose",
+      "name": "Semaglutide injectable microdose",
+      "categorySlug": "weight",
+      "summary": "A lower-dose weekly semaglutide injection.",
+      "form": "injection",
+      "supplyNote": "4-week supply",
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [
+        "glp-1-panel"
+      ],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "weight"
+      ],
+      "supplier": "a",
+      "intakeSku": "semaglutide-injectable-microdose",
+      "variants": [
+        {
+          "slug": "with-b12-1-ml-1-mg",
+          "label": "With B12 · 1 mL (1 mg)",
+          "price": 19900
+        },
+        {
+          "slug": "with-glycine-1-ml-1-mg",
+          "label": "With glycine · 1 mL (1 mg)",
+          "price": 19900
+        }
+      ]
+    },
+    {
+      "slug": "semaglutide-injectable",
+      "name": "Semaglutide injectable",
+      "categorySlug": "weight",
+      "summary": "A weekly semaglutide injection. Your provider sets the dose and adjusts it over time.",
+      "form": "injection",
+      "supplyNote": "4-week supply",
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [
+        "glp-1-panel"
+      ],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "weight"
+      ],
+      "supplier": "a",
+      "intakeSku": "semaglutide-injectable",
+      "variants": [
+        {
+          "slug": "with-b12-1ml-2mg-5ml-12-5mg",
+          "label": "With B12 · 1mL (2mg) - 5mL (12.5mg)",
+          "price": 24900
+        },
+        {
+          "slug": "with-glycine-1ml-2mg-5ml-12-5mg",
+          "label": "With glycine · 1mL (2mg) - 5mL (12.5mg)",
+          "price": 24900
+        }
+      ]
+    },
+    {
+      "slug": "semaglutide-daily-odt",
+      "name": "Semaglutide daily tablet",
+      "categorySlug": "weight",
+      "summary": "A daily semaglutide tablet that dissolves in the mouth.",
+      "form": "tablet",
+      "supplyNote": "30 tablets",
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [
+        "glp-1-panel"
+      ],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "weight"
+      ],
+      "supplier": "b",
+      "intakeSku": "semaglutide-daily-odt",
+      "variants": [
+        {
+          "slug": "4mg-daily",
+          "label": "4mg daily",
+          "price": 21400
+        },
+        {
+          "slug": "6mg-daily",
+          "label": "6mg daily",
+          "price": 21400
+        },
+        {
+          "slug": "12mg-daily",
+          "label": "12mg daily",
+          "price": 22500
+        },
+        {
+          "slug": "24mg-daily",
+          "label": "24mg daily",
+          "price": null
+        }
+      ]
+    },
+    {
+      "slug": "tirzepatide-sublingual-microdose",
+      "name": "Tirzepatide sublingual microdose",
+      "categorySlug": "weight",
+      "summary": "A lower-dose tirzepatide drop taken under the tongue.",
+      "form": "sublingual",
+      "supplyNote": "4-week supply",
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [
+        "glp-1-panel"
+      ],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "weight"
+      ],
+      "supplier": "a",
+      "intakeSku": "tirzepatide-sublingual-microdose",
+      "variants": [
+        {
+          "slug": "1-bottle",
+          "label": "1 bottle",
+          "price": 22400
+        }
+      ]
+    },
+    {
+      "slug": "tirzepatide-sublingual",
+      "name": "Tirzepatide sublingual",
+      "categorySlug": "weight",
+      "summary": "Tirzepatide taken as a drop under the tongue.",
+      "form": "sublingual",
+      "supplyNote": "4-week supply",
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [
+        "glp-1-panel"
+      ],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "weight"
+      ],
+      "supplier": "a",
+      "intakeSku": "tirzepatide-sublingual",
+      "variants": [
+        {
+          "slug": "1-bottle",
+          "label": "1 bottle",
+          "price": 29900
+        }
+      ]
+    },
+    {
+      "slug": "tirzepatide-injectable-microdose",
+      "name": "Tirzepatide injectable microdose",
+      "categorySlug": "weight",
+      "summary": "A lower-dose weekly tirzepatide injection.",
+      "form": "injection",
+      "supplyNote": "4-week supply",
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [
+        "glp-1-panel"
+      ],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "weight"
+      ],
+      "supplier": "a",
+      "intakeSku": "tirzepatide-injectable-microdose",
+      "variants": [
+        {
+          "slug": "with-b12-2-ml-10-mg",
+          "label": "With B12 · 2 mL (10 mg)",
+          "price": 24900
+        },
+        {
+          "slug": "with-glycine-2-ml-10-mg",
+          "label": "With glycine · 2 mL (10 mg)",
+          "price": 24900
+        }
+      ]
+    },
+    {
+      "slug": "tirzepatide-injectable",
+      "name": "Tirzepatide injectable",
+      "categorySlug": "weight",
+      "summary": "A weekly tirzepatide injection. Your provider sets the dose and adjusts it over time.",
+      "form": "injection",
+      "supplyNote": "4-week supply",
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [
+        "glp-1-panel"
+      ],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "weight"
+      ],
+      "supplier": "a",
+      "intakeSku": "tirzepatide-injectable",
+      "variants": [
+        {
+          "slug": "with-b12-2-ml-20-mg-2-ml-60-mg",
+          "label": "With B12 · 2 mL (20 mg) - 2 mL (60 mg)",
+          "price": 34900
+        },
+        {
+          "slug": "with-glycine-2-ml-20-mg-2-ml-60-mg",
+          "label": "With glycine · 2 mL (20 mg) - 2 mL (60 mg)",
+          "price": 34900
+        }
+      ]
+    },
+    {
+      "slug": "tirzepatide-daily-odt",
+      "name": "Tirzepatide daily tablet",
+      "categorySlug": "weight",
+      "summary": "A daily tirzepatide tablet that dissolves in the mouth.",
+      "form": "tablet",
+      "supplyNote": "30 tablets",
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [
+        "glp-1-panel"
+      ],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "weight"
+      ],
+      "supplier": "b",
+      "intakeSku": "tirzepatide-daily-odt",
+      "variants": [
+        {
+          "slug": "4mg-daily",
+          "label": "4mg daily",
+          "price": 28150
+        },
+        {
+          "slug": "6mg-daily",
+          "label": "6mg daily",
+          "price": 31300
+        },
+        {
+          "slug": "10mg-daily",
+          "label": "10mg daily",
+          "price": 32850
+        },
+        {
+          "slug": "20mg-daily",
+          "label": "20mg daily",
+          "price": null
+        }
+      ]
+    },
+    {
+      "slug": "bpc-157-injection",
+      "name": "BPC-157 injection",
+      "categorySlug": "recovery",
+      "summary": "A peptide studied for its role in tissue repair, taken as an injection.",
+      "form": "injection",
+      "supplyNote": "4-week supply",
+      "restrictedStates": [
+        "KY",
+        "OH"
+      ],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "recovery"
+      ],
+      "supplier": "a",
+      "intakeSku": "bpc-157-injection",
+      "variants": [
+        {
+          "slug": "5-ml-3mg-ml",
+          "label": "5 mL (3mg/mL)",
+          "price": 24900
+        }
+      ]
+    },
+    {
+      "slug": "bpc-157-oral",
+      "name": "BPC-157 oral",
+      "categorySlug": "recovery",
+      "summary": "BPC-157 in tablet form.",
+      "form": "tablet",
+      "supplyNote": "4-week supply",
+      "restrictedStates": [
+        "KY"
+      ],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "recovery"
+      ],
+      "supplier": "a",
+      "intakeSku": "bpc-157-oral",
+      "variants": [
+        {
+          "slug": "30-500mcg-tablets",
+          "label": "30 500mcg tablets",
+          "price": 22900
+        }
+      ]
+    },
+    {
+      "slug": "tb-500",
+      "name": "TB-500",
+      "categorySlug": "recovery",
+      "summary": "A peptide studied for its role in recovery after training.",
+      "form": "injection",
+      "supplyNote": "4-week supply",
+      "restrictedStates": [
+        "KY"
+      ],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "recovery"
+      ],
+      "supplier": "a",
+      "intakeSku": "tb-500",
+      "variants": [
+        {
+          "slug": "5-ml-3mg-ml",
+          "label": "5 mL (3mg/mL)",
+          "price": 24900
+        }
+      ]
+    },
+    {
+      "slug": "wolverine",
+      "name": "Wolverine (BPC-157 + TB-500)",
+      "categorySlug": "recovery",
+      "summary": "BPC-157 and TB-500 combined in one vial.",
+      "form": "injection",
+      "supplyNote": "4-week supply",
+      "restrictedStates": [
+        "KY"
+      ],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": true,
+      "status": "active",
+      "goalTags": [
+        "recovery"
+      ],
+      "supplier": "a",
+      "intakeSku": "wolverine",
+      "variants": [
+        {
+          "slug": "5ml-3mg-3mg-ml",
+          "label": "5mL (3mg/3mg/mL)",
+          "price": 29900
+        }
+      ]
+    },
+    {
+      "slug": "glow",
+      "name": "GLOW (BPC-157 + TB-500 + GHK-Cu)",
+      "categorySlug": "recovery",
+      "summary": "BPC-157, TB-500 and GHK-Cu combined in one vial.",
+      "form": "injection",
+      "supplyNote": "4-week supply",
+      "restrictedStates": [
+        "KY",
+        "ND",
+        "OH"
+      ],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": true,
+      "status": "active",
+      "goalTags": [
+        "recovery"
+      ],
+      "supplier": "a",
+      "intakeSku": "glow",
+      "variants": [
+        {
+          "slug": "3ml-1-6mg-3-33mg-9mg-ml",
+          "label": "3mL (1.6mg/3.33mg/9mg/mL)",
+          "price": 34900
+        }
+      ]
+    },
+    {
+      "slug": "klow",
+      "name": "KLOW (BPC-157 + TB-500 + GHK-Cu + KPV)",
+      "categorySlug": "recovery",
+      "summary": "BPC-157, TB-500, GHK-Cu and KPV combined in one vial.",
+      "form": "injection",
+      "supplyNote": "4-week supply",
+      "restrictedStates": [
+        "KY"
+      ],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": true,
+      "status": "active",
+      "goalTags": [
+        "recovery"
+      ],
+      "supplier": "a",
+      "intakeSku": "klow",
+      "variants": [
+        {
+          "slug": "5ml-3mg-3mg-10mg-3mg-ml",
+          "label": "5mL (3mg/3mg/10mg/3mg/mL)",
+          "price": 39900
+        }
+      ]
+    },
+    {
+      "slug": "ghk-cu-injection",
+      "name": "GHK-Cu injection",
+      "categorySlug": "recovery",
+      "summary": "A copper peptide studied for skin and tissue support.",
+      "form": "injection",
+      "supplyNote": "4-week supply",
+      "restrictedStates": [
+        "KY",
+        "OH"
+      ],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "recovery",
+        "longevity"
+      ],
+      "supplier": "a",
+      "intakeSku": "ghk-cu-injection",
+      "variants": [
+        {
+          "slug": "5-ml-10mg-ml",
+          "label": "5 mL (10mg/mL)",
+          "price": 24900
+        }
+      ]
+    },
+    {
+      "slug": "ghk-cu-cream",
+      "name": "GHK-Cu cream",
+      "categorySlug": "recovery",
+      "summary": "GHK-Cu in a topical cream.",
+      "form": "cream",
+      "supplyNote": "4-week supply",
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "recovery",
+        "longevity"
+      ],
+      "supplier": "a",
+      "intakeSku": "ghk-cu-cream",
+      "variants": [
+        {
+          "slug": "30-g",
+          "label": "30 g",
+          "price": 19900
+        }
+      ]
+    },
+    {
+      "slug": "kpv-oral",
+      "name": "KPV oral",
+      "categorySlug": "recovery",
+      "summary": "A short peptide studied for gut and skin support, in tablet form.",
+      "form": "tablet",
+      "supplyNote": "4-week supply",
+      "restrictedStates": [
+        "AL",
+        "AR",
+        "CA",
+        "HI",
+        "KY",
+        "MA",
+        "MD",
+        "MN",
+        "MS",
+        "NC",
+        "NE",
+        "NM",
+        "OH",
+        "OR",
+        "SC",
+        "SD",
+        "TN",
+        "VA",
+        "WV"
+      ],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "recovery"
+      ],
+      "supplier": "a",
+      "intakeSku": "kpv-oral",
+      "variants": [
+        {
+          "slug": "30-500mcg-tablets",
+          "label": "30 500mcg tablets",
+          "price": 22900
+        }
+      ]
+    },
+    {
+      "slug": "ll-37",
+      "name": "LL-37",
+      "categorySlug": "recovery",
+      "summary": "A peptide studied for its role in the immune system.",
+      "form": "injection",
+      "supplyNote": null,
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "recovery"
+      ],
+      "supplier": "b",
+      "intakeSku": "ll-37",
+      "variants": [
+        {
+          "slug": "2mg-ml-5ml",
+          "label": "2mg / ml · 5ml",
+          "price": 19900
+        }
+      ]
+    },
+    {
+      "slug": "thymosin-alpha-1",
+      "name": "Thymosin Alpha-1",
+      "categorySlug": "recovery",
+      "summary": "A peptide studied for its role in immune function.",
+      "form": "injection",
+      "supplyNote": "4-week supply",
+      "restrictedStates": [
+        "KY"
+      ],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "recovery",
+        "longevity"
+      ],
+      "supplier": "a",
+      "intakeSku": "thymosin-alpha-1",
+      "variants": [
+        {
+          "slug": "5-ml-5mg-ml",
+          "label": "5 mL (5mg/mL)",
+          "price": 29900
+        }
+      ]
+    },
+    {
+      "slug": "sermorelin",
+      "name": "Sermorelin",
+      "categorySlug": "growth-hormone",
+      "summary": "A peptide that signals your body to release its own growth hormone.",
+      "form": "injection",
+      "supplyNote": "4-week supply",
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "recovery",
+        "longevity",
+        "sleep"
+      ],
+      "supplier": "a",
+      "intakeSku": "sermorelin",
+      "variants": [
+        {
+          "slug": "up-to-6-ml-15-mg",
+          "label": "Up to 6 mL (15 mg)",
+          "price": 17500
+        }
+      ]
+    },
+    {
+      "slug": "cjc-1295-ipamorelin",
+      "name": "CJC-1295 + ipamorelin",
+      "categorySlug": "growth-hormone",
+      "summary": "Two growth hormone releasing peptides combined in one vial.",
+      "form": "injection",
+      "supplyNote": "4-week supply",
+      "restrictedStates": [
+        "KY"
+      ],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "recovery",
+        "longevity",
+        "sleep"
+      ],
+      "supplier": "a",
+      "intakeSku": "cjc-1295-ipamorelin",
+      "variants": [
+        {
+          "slug": "5ml-2mg-2mg-ml-or-6ml-1-5mg-2-5mg-ml",
+          "label": "5mL (2mg/2mg/mL) or 6mL (1.5mg/2.5mg/mL)",
+          "price": 34900
+        }
+      ]
+    },
+    {
+      "slug": "tesamorelin",
+      "name": "Tesamorelin",
+      "categorySlug": "growth-hormone",
+      "summary": "A growth hormone releasing peptide.",
+      "form": "injection",
+      "supplyNote": "4-week supply",
+      "restrictedStates": [
+        "KY",
+        "OH"
+      ],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "recovery",
+        "weight"
+      ],
+      "supplier": "a",
+      "intakeSku": "tesamorelin",
+      "variants": [
+        {
+          "slug": "5-ml-3mg-ml",
+          "label": "5 mL (3mg/mL)",
+          "price": 29900
+        }
+      ]
+    },
+    {
+      "slug": "igf-1-lr3",
+      "name": "IGF-1 LR3",
+      "categorySlug": "growth-hormone",
+      "summary": "A longer-acting form of IGF-1.",
+      "form": "injection",
+      "supplyNote": null,
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "recovery"
+      ],
+      "supplier": "b",
+      "intakeSku": "igf-1-lr3",
+      "variants": [
+        {
+          "slug": "200mcg-5ml",
+          "label": "200mcg · 5ml",
+          "price": 25700
+        }
+      ]
+    },
+    {
+      "slug": "nad-injection",
+      "name": "NAD+ injection",
+      "categorySlug": "energy-longevity",
+      "summary": "NAD+ is a coenzyme found in every cell and studied for its role in cellular energy.",
+      "form": "injection",
+      "supplyNote": "4-week supply",
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "energy",
+        "longevity"
+      ],
+      "supplier": "a",
+      "intakeSku": "nad-injection",
+      "variants": [
+        {
+          "slug": "up-to-10-ml-1000-mg",
+          "label": "Up to 10 mL (1000 mg)",
+          "price": 19900
+        }
+      ]
+    },
+    {
+      "slug": "nad-nasal-spray",
+      "name": "NAD+ nasal spray",
+      "categorySlug": "energy-longevity",
+      "summary": "NAD+ as a nasal spray.",
+      "form": "nasal",
+      "supplyNote": null,
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "energy",
+        "longevity"
+      ],
+      "supplier": "b",
+      "intakeSku": "nad-nasal-spray",
+      "variants": [
+        {
+          "slug": "500mg-5ml",
+          "label": "500mg · 5ml",
+          "price": 19900
+        }
+      ]
+    },
+    {
+      "slug": "mots-c",
+      "name": "MOTS-C",
+      "categorySlug": "energy-longevity",
+      "summary": "A mitochondrial peptide studied for its role in metabolism.",
+      "form": "injection",
+      "supplyNote": "4-week supply",
+      "restrictedStates": [
+        "KY",
+        "OH"
+      ],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "energy",
+        "longevity",
+        "weight"
+      ],
+      "supplier": "a",
+      "intakeSku": "mots-c",
+      "variants": [
+        {
+          "slug": "up-to-2-vials-x-5-ml-2mg-ml",
+          "label": "Up to 2 vials x 5 mL (2mg/mL)",
+          "price": 29900
+        }
+      ]
+    },
+    {
+      "slug": "ss-31",
+      "name": "SS-31",
+      "categorySlug": "energy-longevity",
+      "summary": "A peptide studied for its role in mitochondrial function.",
+      "form": "injection",
+      "supplyNote": "4-week supply",
+      "restrictedStates": [
+        "KY"
+      ],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "energy",
+        "longevity"
+      ],
+      "supplier": "a",
+      "intakeSku": "ss-31",
+      "variants": [
+        {
+          "slug": "up-to-8-vials-x-5-ml-2mg-ml",
+          "label": "Up to 8 vials x 5 mL (2mg/mL)",
+          "price": 89900
+        }
+      ]
+    },
+    {
+      "slug": "epithalon",
+      "name": "Epithalon",
+      "categorySlug": "energy-longevity",
+      "summary": "A peptide studied in longevity research.",
+      "form": "injection",
+      "supplyNote": "10-day cycle every 4 months",
+      "restrictedStates": [
+        "KY"
+      ],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "longevity",
+        "sleep"
+      ],
+      "supplier": "a",
+      "intakeSku": "epithalon",
+      "variants": [
+        {
+          "slug": "10-vials-x-5-ml-2mg-ml-10-day-cycle-every-4-months",
+          "label": "10 vials x 5 mL (2mg/mL) | 10-Day Cycle Every 4 Months",
+          "price": 99500
+        }
+      ]
+    },
+    {
+      "slug": "glutathione",
+      "name": "Glutathione",
+      "categorySlug": "energy-longevity",
+      "summary": "An antioxidant your body makes on its own, here as an injection.",
+      "form": "injection",
+      "supplyNote": "4-week supply",
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "energy",
+        "longevity"
+      ],
+      "supplier": "a",
+      "intakeSku": "glutathione",
+      "variants": [
+        {
+          "slug": "up-to-10-ml-2000-mg",
+          "label": "Up to 10 mL (2000 mg)",
+          "price": 17900
+        }
+      ]
+    },
+    {
+      "slug": "lipo-b",
+      "name": "Lipo-B / Lipo-Mino",
+      "categorySlug": "energy-longevity",
+      "summary": "A blend of B12 and amino acids as an injection.",
+      "form": "injection",
+      "supplyNote": "4-week supply",
+      "restrictedStates": [
+        "CA",
+        "MS"
+      ],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "energy",
+        "weight"
+      ],
+      "supplier": "a",
+      "intakeSku": "lipo-b",
+      "variants": [
+        {
+          "slug": "up-to-10-ml",
+          "label": "Up to 10 mL",
+          "price": 12900
+        }
+      ]
+    },
+    {
+      "slug": "mic-b12",
+      "name": "MIC B12",
+      "categorySlug": "energy-longevity",
+      "summary": "Methionine, inositol, choline and B12 in one injection.",
+      "form": "injection",
+      "supplyNote": null,
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "energy",
+        "weight"
+      ],
+      "supplier": "b",
+      "intakeSku": "mic-b12",
+      "variants": [
+        {
+          "slug": "25mg-50mg-100mg-1mg-ml-10ml",
+          "label": "25mg/50mg/100mg/1mg/mL · 10ml",
+          "price": 18900
+        }
+      ]
+    },
+    {
+      "slug": "low-dose-naltrexone",
+      "name": "Low dose naltrexone",
+      "categorySlug": "energy-longevity",
+      "summary": "Naltrexone at a fraction of its usual dose, taken daily.",
+      "form": "capsule",
+      "supplyNote": "4-week supply",
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "longevity",
+        "recovery"
+      ],
+      "supplier": "a",
+      "intakeSku": "low-dose-naltrexone",
+      "variants": [
+        {
+          "slug": "30-caps-1-5-mg",
+          "label": "30 caps (1–5 mg)",
+          "price": 9900
+        }
+      ]
+    },
+    {
+      "slug": "semax-nasal-spray",
+      "name": "Semax nasal spray",
+      "categorySlug": "focus-sleep",
+      "summary": "A peptide studied for focus and mental clarity, as a nasal spray.",
+      "form": "nasal",
+      "supplyNote": "4-week supply",
+      "restrictedStates": [
+        "AL",
+        "AR",
+        "AZ",
+        "CA",
+        "KY",
+        "MA",
+        "MS",
+        "NC",
+        "NY",
+        "OH",
+        "SC"
+      ],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "focus",
+        "energy"
+      ],
+      "supplier": "a",
+      "intakeSku": "semax-nasal-spray",
+      "variants": [
+        {
+          "slug": "1-67mg-ml-30ml",
+          "label": "1.67mg/mL (30mL)",
+          "price": 24900
+        }
+      ]
+    },
+    {
+      "slug": "semax-selank",
+      "name": "Semax + Selank",
+      "categorySlug": "focus-sleep",
+      "summary": "Two peptides studied for focus and calm, combined in one vial.",
+      "form": "injection",
+      "supplyNote": "4-week supply",
+      "restrictedStates": [
+        "KY"
+      ],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "focus",
+        "sleep"
+      ],
+      "supplier": "a",
+      "intakeSku": "semax-selank",
+      "variants": [
+        {
+          "slug": "5ml-1mg-1mg-ml",
+          "label": "5mL (1mg/1mg/mL)",
+          "price": 34900
+        }
+      ]
+    },
+    {
+      "slug": "pinealon-pe-22-28-selank",
+      "name": "Pinealon / PE-22-28 / Selank",
+      "categorySlug": "focus-sleep",
+      "summary": "Three peptides studied for focus and mood, combined in one vial.",
+      "form": "injection",
+      "supplyNote": null,
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": true,
+      "status": "active",
+      "goalTags": [
+        "focus",
+        "sleep"
+      ],
+      "supplier": "b",
+      "intakeSku": "pinealon-pe-22-28-selank",
+      "variants": [
+        {
+          "slug": "2mg-2mg-2mg-5ml",
+          "label": "2mg/2mg/2mg · 5ml",
+          "price": 30000
+        }
+      ]
+    },
+    {
+      "slug": "dsip",
+      "name": "DSIP",
+      "categorySlug": "focus-sleep",
+      "summary": "Delta sleep-inducing peptide, studied for sleep quality.",
+      "form": "injection",
+      "supplyNote": null,
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "sleep"
+      ],
+      "supplier": "b",
+      "intakeSku": "dsip",
+      "variants": [
+        {
+          "slug": "1mg-ml-5ml",
+          "label": "1mg / ml · 5ml",
+          "price": 25200
+        }
+      ]
+    },
+    {
+      "slug": "sleepe",
+      "name": "SleepE",
+      "categorySlug": "focus-sleep",
+      "summary": "A chewable tablet with ramelteon and magnesium L-threonate.",
+      "form": "tablet",
+      "supplyNote": null,
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": true,
+      "status": "active",
+      "goalTags": [
+        "sleep"
+      ],
+      "supplier": "b",
+      "intakeSku": "sleepe",
+      "variants": [
+        {
+          "slug": "30-count",
+          "label": "30 count",
+          "price": 11900
+        }
+      ]
+    },
+    {
+      "slug": "knockout",
+      "name": "Knockout",
+      "categorySlug": "focus-sleep",
+      "summary": "A nightly tablet with doxylamine, trazodone and melatonin.",
+      "form": "tablet",
+      "supplyNote": null,
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": true,
+      "status": "active",
+      "goalTags": [
+        "sleep"
+      ],
+      "supplier": "b",
+      "intakeSku": "knockout",
+      "variants": [
+        {
+          "slug": "30-count",
+          "label": "30 count",
+          "price": 14900
+        }
+      ]
+    },
+    {
+      "slug": "pt-141",
+      "name": "PT-141",
+      "categorySlug": "sexual-health",
+      "summary": "A peptide studied for libido in men and women.",
+      "form": "injection",
+      "supplyNote": "4-week supply",
+      "restrictedStates": [
+        "KY"
+      ],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "sexual_health"
+      ],
+      "supplier": "a",
+      "intakeSku": "pt-141",
+      "variants": [
+        {
+          "slug": "up-to-5-ml-10-mg",
+          "label": "Up to 5 mL (10 mg)",
+          "price": 24900
+        }
+      ]
+    },
+    {
+      "slug": "sildenafil",
+      "name": "Sildenafil",
+      "categorySlug": "sexual-health",
+      "summary": "Sildenafil 25 mg as a tablet that dissolves in the mouth, taken as needed.",
+      "form": "tablet",
+      "supplyNote": null,
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "sexual_health"
+      ],
+      "supplier": "b",
+      "intakeSku": "sildenafil",
+      "variants": [
+        {
+          "slug": "6-count",
+          "label": "6 count",
+          "price": 6200
+        },
+        {
+          "slug": "12-count",
+          "label": "12 count",
+          "price": 11700
+        },
+        {
+          "slug": "18-count",
+          "label": "18 count",
+          "price": 17450
+        }
+      ]
+    },
+    {
+      "slug": "tadalafil",
+      "name": "Tadalafil",
+      "categorySlug": "sexual-health",
+      "summary": "Tadalafil 10 mg as a tablet that dissolves in the mouth, taken as needed.",
+      "form": "tablet",
+      "supplyNote": null,
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "sexual_health"
+      ],
+      "supplier": "b",
+      "intakeSku": "tadalafil",
+      "variants": [
+        {
+          "slug": "6-count",
+          "label": "6 count",
+          "price": 6200
+        },
+        {
+          "slug": "12-count",
+          "label": "12 count",
+          "price": 11700
+        },
+        {
+          "slug": "18-count",
+          "label": "18 count",
+          "price": 17450
+        }
+      ]
+    },
+    {
+      "slug": "epic-chew",
+      "name": "Epic Chew",
+      "categorySlug": "sexual-health",
+      "summary": "A daily chewable tablet with tadalafil and vardenafil.",
+      "form": "tablet",
+      "supplyNote": null,
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": true,
+      "status": "active",
+      "goalTags": [
+        "sexual_health"
+      ],
+      "supplier": "b",
+      "intakeSku": "epic-chew",
+      "variants": [
+        {
+          "slug": "30-count",
+          "label": "30 count",
+          "price": 9000
+        }
+      ]
+    },
+    {
+      "slug": "red-pill",
+      "name": "Red Pill",
+      "categorySlug": "sexual-health",
+      "summary": "Tadalafil with pycnogenol in a rapid-dissolve tablet.",
+      "form": "tablet",
+      "supplyNote": null,
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": true,
+      "status": "active",
+      "goalTags": [
+        "sexual_health"
+      ],
+      "supplier": "b",
+      "intakeSku": "red-pill",
+      "variants": [
+        {
+          "slug": "6-count",
+          "label": "6 count",
+          "price": 6800
+        },
+        {
+          "slug": "12-count",
+          "label": "12 count",
+          "price": 9050
+        },
+        {
+          "slug": "18-count",
+          "label": "18 count",
+          "price": 10300
+        }
+      ]
+    },
+    {
+      "slug": "overdrive",
+      "name": "Overdrive",
+      "categorySlug": "sexual-health",
+      "summary": "Tadalafil, bremelanotide and pycnogenol in a rapid-dissolve tablet.",
+      "form": "tablet",
+      "supplyNote": null,
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": true,
+      "status": "active",
+      "goalTags": [
+        "sexual_health"
+      ],
+      "supplier": "b",
+      "intakeSku": "overdrive",
+      "variants": [
+        {
+          "slug": "6-count",
+          "label": "6 count",
+          "price": 10300
+        },
+        {
+          "slug": "12-count",
+          "label": "12 count",
+          "price": 13900
+        },
+        {
+          "slug": "18-count",
+          "label": "18 count",
+          "price": 20800
+        }
+      ]
+    },
+    {
+      "slug": "drive",
+      "name": "Drive",
+      "categorySlug": "sexual-health",
+      "summary": "Sildenafil with pycnogenol in a rapid-dissolve tablet.",
+      "form": "tablet",
+      "supplyNote": null,
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": true,
+      "status": "active",
+      "goalTags": [
+        "sexual_health"
+      ],
+      "supplier": "b",
+      "intakeSku": "drive",
+      "variants": [
+        {
+          "slug": "6-count",
+          "label": "6 count",
+          "price": 6500
+        },
+        {
+          "slug": "12-count",
+          "label": "12 count",
+          "price": 8800
+        },
+        {
+          "slug": "18-count",
+          "label": "18 count",
+          "price": 9500
+        }
+      ]
+    },
+    {
+      "slug": "drive-plus",
+      "name": "Drive Plus",
+      "categorySlug": "sexual-health",
+      "summary": "Sildenafil, bremelanotide and pycnogenol in a rapid-dissolve tablet.",
+      "form": "tablet",
+      "supplyNote": null,
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": true,
+      "status": "active",
+      "goalTags": [
+        "sexual_health"
+      ],
+      "supplier": "b",
+      "intakeSku": "drive-plus",
+      "variants": [
+        {
+          "slug": "6-count",
+          "label": "6 count",
+          "price": 16000
+        },
+        {
+          "slug": "12-count",
+          "label": "12 count",
+          "price": 19900
+        },
+        {
+          "slug": "18-count",
+          "label": "18 count",
+          "price": 30950
+        }
+      ]
+    },
+    {
+      "slug": "mach-1",
+      "name": "Mach 1",
+      "categorySlug": "sexual-health",
+      "summary": "Tadalafil and sildenafil in one rapid-dissolve tablet.",
+      "form": "tablet",
+      "supplyNote": null,
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": true,
+      "status": "active",
+      "goalTags": [
+        "sexual_health"
+      ],
+      "supplier": "b",
+      "intakeSku": "mach-1",
+      "variants": [
+        {
+          "slug": "6-count",
+          "label": "6 count",
+          "price": 14500
+        },
+        {
+          "slug": "12-count",
+          "label": "12 count",
+          "price": 15450
+        },
+        {
+          "slug": "18-count",
+          "label": "18 count",
+          "price": 17500
+        }
+      ]
+    },
+    {
+      "slug": "ignite-4",
+      "name": "Ignite 4",
+      "categorySlug": "sexual-health",
+      "summary": "Tadalafil, sildenafil and apomorphine in a rapid-dissolve tablet.",
+      "form": "tablet",
+      "supplyNote": null,
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": true,
+      "status": "active",
+      "goalTags": [
+        "sexual_health"
+      ],
+      "supplier": "b",
+      "intakeSku": "ignite-4",
+      "variants": [
+        {
+          "slug": "6-count",
+          "label": "6 count",
+          "price": 11500
+        },
+        {
+          "slug": "12-count",
+          "label": "12 count",
+          "price": 14900
+        },
+        {
+          "slug": "18-count",
+          "label": "18 count",
+          "price": 19900
+        }
+      ]
+    },
+    {
+      "slug": "epiq-quad",
+      "name": "Epiq Quad",
+      "categorySlug": "sexual-health",
+      "summary": "Sildenafil, tadalafil, vardenafil and apomorphine in a rapid-dissolve tablet.",
+      "form": "tablet",
+      "supplyNote": null,
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": true,
+      "status": "active",
+      "goalTags": [
+        "sexual_health"
+      ],
+      "supplier": "b",
+      "intakeSku": "epiq-quad",
+      "variants": [
+        {
+          "slug": "6-count",
+          "label": "6 count",
+          "price": 11900
+        },
+        {
+          "slug": "12-count",
+          "label": "12 count",
+          "price": 16600
+        },
+        {
+          "slug": "18-count",
+          "label": "18 count",
+          "price": 25300
+        }
+      ]
+    },
+    {
+      "slug": "tri",
+      "name": "Tri",
+      "categorySlug": "sexual-health",
+      "summary": "Apomorphine, sildenafil and tadalafil in a dissolving troche.",
+      "form": "troche",
+      "supplyNote": null,
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": true,
+      "status": "active",
+      "goalTags": [
+        "sexual_health"
+      ],
+      "supplier": "b",
+      "intakeSku": "tri",
+      "variants": [
+        {
+          "slug": "3mg-80mg-16mg-20-count",
+          "label": "3mg / 80mg / 16mg · 20 count",
+          "price": 16300
+        },
+        {
+          "slug": "3mg-80mg-16mg-10-count",
+          "label": "3mg / 80mg / 16mg · 10 count",
+          "price": 14000
+        },
+        {
+          "slug": "3mg-80mg-16mg-6-count",
+          "label": "3mg / 80mg / 16mg · 6 count",
+          "price": 12300
+        },
+        {
+          "slug": "2mg-65mg-14mg-20-count",
+          "label": "2mg / 65mg / 14mg · 20 count",
+          "price": 15500
+        },
+        {
+          "slug": "2mg-65mg-14mg-10-count",
+          "label": "2mg / 65mg / 14mg · 10 count",
+          "price": 13300
+        },
+        {
+          "slug": "2mg-65mg-14mg-6-count",
+          "label": "2mg / 65mg / 14mg · 6 count",
+          "price": 11500
+        },
+        {
+          "slug": "2mg-40mg-14mg-20-count",
+          "label": "2mg / 40mg / 14mg · 20 count",
+          "price": 13500
+        },
+        {
+          "slug": "2mg-40mg-14mg-10-count",
+          "label": "2mg / 40mg / 14mg · 10 count",
+          "price": 11800
+        },
+        {
+          "slug": "2mg-40mg-14mg-6-count",
+          "label": "2mg / 40mg / 14mg · 6 count",
+          "price": 10300
+        }
+      ]
+    },
+    {
+      "slug": "lust",
+      "name": "Lust",
+      "categorySlug": "sexual-health",
+      "summary": "Flibanserin, oxytocin and tyrosine in a rapid-dissolve tablet for women.",
+      "form": "tablet",
+      "supplyNote": null,
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": true,
+      "status": "active",
+      "goalTags": [
+        "sexual_health"
+      ],
+      "supplier": "b",
+      "intakeSku": "lust",
+      "variants": [
+        {
+          "slug": "30-count",
+          "label": "30 count",
+          "price": 47500
+        }
+      ]
+    },
+    {
+      "slug": "lush-lox",
+      "name": "Lush Lox",
+      "categorySlug": "hair",
+      "summary": "A daily tablet with minoxidil, biotin, vitamin D3 and K2.",
+      "form": "tablet",
+      "supplyNote": "30 tablets",
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": true,
+      "status": "active",
+      "goalTags": [
+        "hair"
+      ],
+      "supplier": "b",
+      "intakeSku": "lush-lox",
+      "variants": [
+        {
+          "slug": "30-count",
+          "label": "30 count",
+          "price": 10900
+        }
+      ]
+    },
+    {
+      "slug": "follicle-fuel-1",
+      "name": "Follicle Fuel 1",
+      "categorySlug": "hair",
+      "summary": "A daily tablet with finasteride, minoxidil, biotin, vitamin D3 and K2.",
+      "form": "tablet",
+      "supplyNote": "30 tablets",
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": true,
+      "status": "active",
+      "goalTags": [
+        "hair"
+      ],
+      "supplier": "b",
+      "intakeSku": "follicle-fuel-1",
+      "variants": [
+        {
+          "slug": "30-count",
+          "label": "30 count",
+          "price": 12050
+        }
+      ]
+    },
+    {
+      "slug": "follicle-fuel-2",
+      "name": "Follicle Fuel 2",
+      "categorySlug": "hair",
+      "summary": "A daily tablet with dutasteride, minoxidil, biotin, vitamin D3 and K2.",
+      "form": "tablet",
+      "supplyNote": "30 tablets",
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": true,
+      "status": "active",
+      "goalTags": [
+        "hair"
+      ],
+      "supplier": "b",
+      "intakeSku": "follicle-fuel-2",
+      "variants": [
+        {
+          "slug": "30-count",
+          "label": "30 count",
+          "price": 13050
+        }
+      ]
+    },
+    {
+      "slug": "regrow-fuel",
+      "name": "ReGrow Fuel",
+      "categorySlug": "hair",
+      "summary": "A daily tablet with minoxidil, GHK-Cu, apigenin and fisetin.",
+      "form": "tablet",
+      "supplyNote": "30 tablets",
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": true,
+      "status": "active",
+      "goalTags": [
+        "hair"
+      ],
+      "supplier": "b",
+      "intakeSku": "regrow-fuel",
+      "variants": [
+        {
+          "slug": "30-count",
+          "label": "30 count",
+          "price": 11200
+        }
+      ]
+    },
+    {
+      "slug": "oral-minoxidil",
+      "name": "Oral minoxidil",
+      "categorySlug": "hair",
+      "summary": "Minoxidil as a daily oral dose.",
+      "form": "oral",
+      "supplyNote": "4-week supply",
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": false,
+      "status": "coming_soon",
+      "goalTags": [
+        "hair"
+      ],
+      "supplier": "a",
+      "intakeSku": "oral-minoxidil",
+      "variants": []
+    },
+    {
+      "slug": "testosterone-cypionate",
+      "name": "Testosterone cypionate",
+      "categorySlug": "mens-hormones",
+      "summary": "Injectable testosterone for men with low testosterone.",
+      "form": "injection",
+      "supplyNote": "4-week supply",
+      "restrictedStates": [
+        "AL",
+        "LA",
+        "WV"
+      ],
+      "requiredLabPanelSlugs": [
+        "mens-trt-initial-panel",
+        "mens-trt-maintenance-panel"
+      ],
+      "controlled": true,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "hormones"
+      ],
+      "supplier": "a",
+      "intakeSku": "testosterone-cypionate",
+      "variants": [
+        {
+          "slug": "up-to-5-ml-1000-mg",
+          "label": "Up to 5 mL (1000 mg)",
+          "price": 14900
+        }
+      ]
+    },
+    {
+      "slug": "testosterone-cream",
+      "name": "Testosterone cream",
+      "categorySlug": "mens-hormones",
+      "summary": "Testosterone as a daily topical cream.",
+      "form": "cream",
+      "supplyNote": "4-week supply",
+      "restrictedStates": [
+        "AL",
+        "LA",
+        "WV"
+      ],
+      "requiredLabPanelSlugs": [
+        "mens-trt-initial-panel",
+        "mens-trt-maintenance-panel"
+      ],
+      "controlled": true,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "hormones"
+      ],
+      "supplier": "a",
+      "intakeSku": "testosterone-cream",
+      "variants": [
+        {
+          "slug": "30-g",
+          "label": "30 g",
+          "price": 14900
+        }
+      ]
+    },
+    {
+      "slug": "testosterone-capsules",
+      "name": "Testosterone capsules",
+      "categorySlug": "mens-hormones",
+      "summary": "Oral testosterone in capsule form.",
+      "form": "capsule",
+      "supplyNote": null,
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [
+        "mens-trt-initial-panel",
+        "mens-trt-maintenance-panel"
+      ],
+      "controlled": true,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "hormones"
+      ],
+      "supplier": "b",
+      "intakeSku": "testosterone-capsules",
+      "variants": [
+        {
+          "slug": "30-count",
+          "label": "30 count",
+          "price": 15850
+        },
+        {
+          "slug": "90-count",
+          "label": "90 count",
+          "price": null
+        }
+      ]
+    },
+    {
+      "slug": "enclomiphene",
+      "name": "Enclomiphene",
+      "categorySlug": "mens-hormones",
+      "summary": "An oral option that signals your body to make more of its own testosterone.",
+      "form": "capsule",
+      "supplyNote": "4-week supply",
+      "restrictedStates": [
+        "AL",
+        "LA",
+        "WV"
+      ],
+      "requiredLabPanelSlugs": [
+        "mens-trt-initial-panel",
+        "mens-trt-maintenance-panel"
+      ],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "hormones"
+      ],
+      "supplier": "a",
+      "intakeSku": "enclomiphene",
+      "variants": [
+        {
+          "slug": "30-caps-12-5mg-or-25mg-cap",
+          "label": "30 caps (12.5mg or 25mg/cap)",
+          "price": 14900
+        }
+      ]
+    },
+    {
+      "slug": "clomiphene",
+      "name": "Clomiphene",
+      "categorySlug": "mens-hormones",
+      "summary": "An oral option that supports your body's own testosterone production.",
+      "form": "capsule",
+      "supplyNote": null,
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "hormones"
+      ],
+      "supplier": "b",
+      "intakeSku": "clomiphene",
+      "variants": [
+        {
+          "slug": "25mg-30-count",
+          "label": "25mg · 30 count",
+          "price": 6500
+        },
+        {
+          "slug": "50mg-30-count",
+          "label": "50mg · 30 count",
+          "price": 6500
+        }
+      ]
+    },
+    {
+      "slug": "anastrozole",
+      "name": "Anastrozole",
+      "categorySlug": "mens-hormones",
+      "summary": "An oral option that helps keep estrogen in range while on testosterone.",
+      "form": "tablet",
+      "supplyNote": "4-week supply",
+      "restrictedStates": [
+        "AL",
+        "LA",
+        "WV"
+      ],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "hormones"
+      ],
+      "supplier": "a",
+      "intakeSku": "anastrozole",
+      "variants": [
+        {
+          "slug": "8-12-tabs",
+          "label": "8-12 tabs",
+          "price": 9900
+        }
+      ]
+    },
+    {
+      "slug": "exemestane",
+      "name": "Exemestane",
+      "categorySlug": "mens-hormones",
+      "summary": "An oral option for estrogen control.",
+      "form": "tablet",
+      "supplyNote": null,
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "hormones"
+      ],
+      "supplier": "b",
+      "intakeSku": "exemestane",
+      "variants": [
+        {
+          "slug": "25mg-30-count",
+          "label": "25mg · 30 count",
+          "price": 21900
+        }
+      ]
+    },
+    {
+      "slug": "tamoxifen",
+      "name": "Tamoxifen",
+      "categorySlug": "mens-hormones",
+      "summary": "An oral option sometimes used alongside testosterone support.",
+      "form": "tablet",
+      "supplyNote": null,
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "hormones"
+      ],
+      "supplier": "b",
+      "intakeSku": "tamoxifen",
+      "variants": [
+        {
+          "slug": "10mg-30-count",
+          "label": "10mg · 30 count",
+          "price": 8600
+        },
+        {
+          "slug": "20mg-30-count",
+          "label": "20mg · 30 count",
+          "price": 9100
+        }
+      ]
+    },
+    {
+      "slug": "hcg",
+      "name": "hCG",
+      "categorySlug": "mens-hormones",
+      "summary": "An injection that supports your body's own testosterone production.",
+      "form": "injection",
+      "supplyNote": "3-month supply",
+      "restrictedStates": [
+        "AL",
+        "LA",
+        "WV"
+      ],
+      "requiredLabPanelSlugs": [
+        "mens-trt-initial-panel",
+        "mens-trt-maintenance-panel"
+      ],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "hormones"
+      ],
+      "supplier": "a",
+      "intakeSku": "hcg",
+      "variants": [
+        {
+          "slug": "10ml-hcg-10ml-dilutant-3-month-supply",
+          "label": "10mL hCG, 10mL dilutant | 3-Month Supply",
+          "price": 29900
+        }
+      ]
+    },
+    {
+      "slug": "gonadorelin",
+      "name": "Gonadorelin",
+      "categorySlug": "mens-hormones",
+      "summary": "A dissolving tablet that supports your body's own hormone signaling.",
+      "form": "tablet",
+      "supplyNote": null,
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "hormones"
+      ],
+      "supplier": "b",
+      "intakeSku": "gonadorelin",
+      "variants": [
+        {
+          "slug": "250mcg-30-count",
+          "label": "250mcg · 30 count",
+          "price": 11500
+        },
+        {
+          "slug": "500mcg-30-count",
+          "label": "500mcg · 30 count",
+          "price": 11500
+        }
+      ]
+    },
+    {
+      "slug": "cabergoline",
+      "name": "Cabergoline",
+      "categorySlug": "mens-hormones",
+      "summary": "An oral option for prolactin control.",
+      "form": "tablet",
+      "supplyNote": null,
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "hormones"
+      ],
+      "supplier": "b",
+      "intakeSku": "cabergoline",
+      "variants": [
+        {
+          "slug": "0-5mg-30-count",
+          "label": "0.5mg · 30 count",
+          "price": 63900
+        }
+      ]
+    },
+    {
+      "slug": "dhea",
+      "name": "DHEA",
+      "categorySlug": "mens-hormones",
+      "summary": "A hormone your body makes on its own, as a daily capsule.",
+      "form": "capsule",
+      "supplyNote": null,
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "hormones",
+        "energy"
+      ],
+      "supplier": "b",
+      "intakeSku": "dhea",
+      "variants": [
+        {
+          "slug": "25mg-30-count",
+          "label": "25mg · 30 count",
+          "price": 5500
+        },
+        {
+          "slug": "50mg-30-count",
+          "label": "50mg · 30 count",
+          "price": 5500
+        },
+        {
+          "slug": "75mg-30-count",
+          "label": "75mg · 30 count",
+          "price": 10200
+        },
+        {
+          "slug": "150mg-30-count",
+          "label": "150mg · 30 count",
+          "price": 10200
+        }
+      ]
+    },
+    {
+      "slug": "estradiol-cream",
+      "name": "Estradiol cream",
+      "categorySlug": "womens-hormones",
+      "summary": "Estradiol as a daily topical cream.",
+      "form": "cream",
+      "supplyNote": "4-week supply",
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "hormones"
+      ],
+      "supplier": "a",
+      "intakeSku": "estradiol-cream",
+      "variants": [
+        {
+          "slug": "30-37-5-g",
+          "label": "30–37.5 g",
+          "price": 12500
+        }
+      ]
+    },
+    {
+      "slug": "estradiol-vaginal-cream",
+      "name": "Estradiol vaginal cream",
+      "categorySlug": "womens-hormones",
+      "summary": "Estradiol as a vaginal cream.",
+      "form": "cream",
+      "supplyNote": "4-week supply",
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "hormones",
+        "sexual_health"
+      ],
+      "supplier": "a",
+      "intakeSku": "estradiol-vaginal-cream",
+      "variants": [
+        {
+          "slug": "15-30-ml",
+          "label": "15–30 mL",
+          "price": 12500
+        }
+      ]
+    },
+    {
+      "slug": "estradiol-capsules",
+      "name": "Estradiol capsules",
+      "categorySlug": "womens-hormones",
+      "summary": "Estradiol as a daily oral capsule.",
+      "form": "capsule",
+      "supplyNote": null,
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "hormones"
+      ],
+      "supplier": "b",
+      "intakeSku": "estradiol-capsules",
+      "variants": [
+        {
+          "slug": "0-5mg-30-count",
+          "label": "0.5mg · 30 count",
+          "price": 5400
+        },
+        {
+          "slug": "1mg-30-count",
+          "label": "1mg · 30 count",
+          "price": 5400
+        },
+        {
+          "slug": "2mg-30-count",
+          "label": "2mg · 30 count",
+          "price": 5400
+        },
+        {
+          "slug": "4mg-30-count",
+          "label": "4mg · 30 count",
+          "price": 11900
+        },
+        {
+          "slug": "6mg-30-count",
+          "label": "6mg · 30 count",
+          "price": 11900
+        }
+      ]
+    },
+    {
+      "slug": "estradiol-patches",
+      "name": "Estradiol patches",
+      "categorySlug": "womens-hormones",
+      "summary": "Estradiol as a skin patch.",
+      "form": "patch",
+      "supplyNote": "4-week supply",
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": false,
+      "status": "out_of_stock",
+      "goalTags": [
+        "hormones"
+      ],
+      "supplier": "a",
+      "intakeSku": "estradiol-patches",
+      "variants": []
+    },
+    {
+      "slug": "estriol-cream",
+      "name": "Estriol cream",
+      "categorySlug": "womens-hormones",
+      "summary": "Estriol as a topical or vaginal cream.",
+      "form": "cream",
+      "supplyNote": null,
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "hormones"
+      ],
+      "supplier": "b",
+      "intakeSku": "estriol-cream",
+      "variants": [
+        {
+          "slug": "topical-1mg-gm-30gm",
+          "label": "Topical · 1mg/gm · 30gm",
+          "price": 10750
+        },
+        {
+          "slug": "vaginal-1mg-gm-30gm",
+          "label": "Vaginal · 1mg/gm · 30gm",
+          "price": 10750
+        }
+      ]
+    },
+    {
+      "slug": "progesterone-oral",
+      "name": "Progesterone capsules",
+      "categorySlug": "womens-hormones",
+      "summary": "Progesterone as a nightly oral capsule.",
+      "form": "capsule",
+      "supplyNote": "4-week supply",
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "hormones",
+        "sleep"
+      ],
+      "supplier": "a",
+      "intakeSku": "progesterone-oral",
+      "variants": [
+        {
+          "slug": "30-caps-100-or-200mg-caps",
+          "label": "30 caps (100 or 200mg caps)",
+          "price": 11900
+        }
+      ]
+    },
+    {
+      "slug": "progesterone-troche",
+      "name": "Progesterone troche",
+      "categorySlug": "womens-hormones",
+      "summary": "Progesterone as a dissolving troche.",
+      "form": "troche",
+      "supplyNote": null,
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "hormones",
+        "sleep"
+      ],
+      "supplier": "b",
+      "intakeSku": "progesterone-troche",
+      "variants": [
+        {
+          "slug": "200mg-30-count",
+          "label": "200mg · 30 count",
+          "price": 11500
+        }
+      ]
+    },
+    {
+      "slug": "progesterone-cream",
+      "name": "Progesterone cream",
+      "categorySlug": "womens-hormones",
+      "summary": "Progesterone as a topical cream.",
+      "form": "cream",
+      "supplyNote": null,
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "hormones"
+      ],
+      "supplier": "b",
+      "intakeSku": "progesterone-cream",
+      "variants": [
+        {
+          "slug": "30-g",
+          "label": "30 g",
+          "price": 8900
+        },
+        {
+          "slug": "60-g",
+          "label": "60 g",
+          "price": 21900
+        },
+        {
+          "slug": "90-g",
+          "label": "90 g",
+          "price": 18648
+        }
+      ]
+    },
+    {
+      "slug": "estradiol-progesterone-cream",
+      "name": "Estradiol / progesterone cream",
+      "categorySlug": "womens-hormones",
+      "summary": "Estradiol and progesterone combined in one daily cream.",
+      "form": "cream",
+      "supplyNote": null,
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "hormones"
+      ],
+      "supplier": "b",
+      "intakeSku": "estradiol-progesterone-cream",
+      "variants": [
+        {
+          "slug": "1mg-100mg-45g",
+          "label": "1mg / 100mg · 45g",
+          "price": 15400
+        }
+      ]
+    },
+    {
+      "slug": "testosterone-gel-women",
+      "name": "Testosterone gel for women",
+      "categorySlug": "womens-hormones",
+      "summary": "Testosterone at a dose set for women, as a topical gel.",
+      "form": "cream",
+      "supplyNote": "4-week supply",
+      "restrictedStates": [
+        "AL",
+        "LA",
+        "WV"
+      ],
+      "requiredLabPanelSlugs": [
+        "womens-trt-initial-panel",
+        "womens-trt-maintenance-panel"
+      ],
+      "controlled": true,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "hormones",
+        "energy"
+      ],
+      "supplier": "a",
+      "intakeSku": "testosterone-gel-women",
+      "variants": [
+        {
+          "slug": "30-g",
+          "label": "30 g",
+          "price": 12500
+        }
+      ]
+    },
+    {
+      "slug": "testosterone-cream-women",
+      "name": "Testosterone cream for women",
+      "categorySlug": "womens-hormones",
+      "summary": "Testosterone at a dose set for women, as a topical or vaginal cream.",
+      "form": "cream",
+      "supplyNote": null,
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [
+        "womens-trt-initial-panel",
+        "womens-trt-maintenance-panel"
+      ],
+      "controlled": true,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "hormones"
+      ],
+      "supplier": "b",
+      "intakeSku": "testosterone-cream-women",
+      "variants": [
+        {
+          "slug": "testosterone-2-5mg-30gm",
+          "label": "Testosterone · 2.5mg · 30gm",
+          "price": 4290
+        },
+        {
+          "slug": "testosterone-vaginal-any-strength-30gm",
+          "label": "Testosterone Vaginal · any strength · 30gm",
+          "price": null
+        }
+      ]
+    },
+    {
+      "slug": "testosterone-cypionate-women",
+      "name": "Testosterone cypionate for women",
+      "categorySlug": "womens-hormones",
+      "summary": "Injectable testosterone at a dose set for women.",
+      "form": "injection",
+      "supplyNote": "4-week supply",
+      "restrictedStates": [
+        "AL",
+        "LA",
+        "WV"
+      ],
+      "requiredLabPanelSlugs": [
+        "womens-trt-initial-panel",
+        "womens-trt-maintenance-panel"
+      ],
+      "controlled": true,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "hormones"
+      ],
+      "supplier": "a",
+      "intakeSku": "testosterone-cypionate-women",
+      "variants": [
+        {
+          "slug": "up-to-5-ml-200mg-ml",
+          "label": "Up to 5 mL (200mg/mL)",
+          "price": 12500
+        }
+      ]
+    },
+    {
+      "slug": "dhea-pregnenolone",
+      "name": "DHEA / pregnenolone",
+      "categorySlug": "womens-hormones",
+      "summary": "DHEA with or without pregnenolone, as a daily capsule.",
+      "form": "capsule",
+      "supplyNote": null,
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [],
+      "controlled": false,
+      "needsRename": false,
+      "status": "active",
+      "goalTags": [
+        "hormones",
+        "energy"
+      ],
+      "supplier": "b",
+      "intakeSku": "dhea-pregnenolone",
+      "variants": [
+        {
+          "slug": "10mg-pregnenolone-25mg-30-count",
+          "label": "10mg/Pregnenolone 25mg · 30 count",
+          "price": 7500
+        },
+        {
+          "slug": "25mg-pregnenolone-25mg-30-count",
+          "label": "25mg/Pregnenolone 25mg · 30 count",
+          "price": 7500
+        },
+        {
+          "slug": "25mg-30-count",
+          "label": "25mg · 30 count",
+          "price": 5500
+        }
+      ]
+    },
+    {
+      "slug": "scream-cream",
+      "name": "Scream Cream",
+      "categorySlug": "womens-hormones",
+      "summary": "A topical cream for women with arginine, pentoxifylline, sildenafil and testosterone.",
+      "form": "cream",
+      "supplyNote": null,
+      "restrictedStates": [],
+      "requiredLabPanelSlugs": [
+        "womens-trt-initial-panel",
+        "womens-trt-maintenance-panel"
+      ],
+      "controlled": true,
+      "needsRename": true,
+      "status": "active",
+      "goalTags": [
+        "sexual_health",
+        "hormones"
+      ],
+      "supplier": "b",
+      "intakeSku": "scream-cream",
+      "variants": [
+        {
+          "slug": "30-g",
+          "label": "30 g",
+          "price": 7900
+        }
+      ]
+    }
+  ],
+  "labPanels": [
+    {
+      "slug": "womens-comprehensive-panel",
+      "name": "Women's Comprehensive Panel",
+      "tier": "optional",
+      "markers": [
+        "Estradiol",
+        "FSH + LH",
+        "Testosterone Total",
+        "Testosterone Free",
+        "TSH",
+        "Free T3",
+        "Free T4",
+        "Progesterone",
+        "SHBG",
+        "Prolactin",
+        "Lipid Panel with Ratios",
+        "hs-CRP",
+        "Lipo(a)",
+        "ApoB",
+        "Uric acid",
+        "Homocysteine",
+        "Comprehensive Metabolic Panel + Fasting Glucose",
+        "Fasting Insulin",
+        "Hemoglobin A1c",
+        "Leptin",
+        "CBC with Differential",
+        "Vitamin D",
+        "Vitamin B12",
+        "Folate",
+        "Iron + TIBC",
+        "Ferritin",
+        "Magnesium (RBC)",
+        "Zinc",
+        "Cortisol AM",
+        "DHEA-S"
+      ],
+      "requirementNote": null,
+      "price": 49500,
+      "priceNyNj": 59500,
+      "collection": "lab_visit",
+      "featured": true,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "mens-comprehensive-panel",
+      "name": "Men's Comprehensive Panel",
+      "tier": "optional",
+      "markers": [
+        "Estradiol",
+        "FSH + LH",
+        "Testosterone Total",
+        "Testosterone Free",
+        "TSH",
+        "Free T3",
+        "Free T4",
+        "Progesterone",
+        "SHBG",
+        "Free PSA",
+        "Total PSA",
+        "Lipid Panel with Ratios",
+        "hs-CRP",
+        "Lipo(a)",
+        "ApoB",
+        "Uric acid",
+        "Homocysteine",
+        "Comprehensive Metabolic Panel + Fasting Glucose",
+        "Fasting Insulin",
+        "Hemoglobin A1c",
+        "Leptin",
+        "CBC with Differential",
+        "Vitamin D",
+        "Vitamin B12",
+        "Folate",
+        "Iron + TIBC",
+        "Ferritin",
+        "Magnesium (RBC)",
+        "Zinc",
+        "Cortisol AM",
+        "Prolactin",
+        "DHEA-S"
+      ],
+      "requirementNote": null,
+      "price": 49500,
+      "priceNyNj": 59500,
+      "collection": "lab_visit",
+      "featured": true,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "glp-1-panel",
+      "name": "GLP-1 Panel",
+      "tier": "required",
+      "markers": [
+        "CMP",
+        "CBC",
+        "Hemoglobin A1c",
+        "TSH",
+        "Free T3",
+        "Free T4",
+        "Vitamin B12",
+        "Lipid panel",
+        "Vitamin D"
+      ],
+      "requirementNote": "Required for GLP-1 within 90 days of starting, then annually",
+      "price": null,
+      "priceNyNj": null,
+      "collection": "lab_visit",
+      "featured": false,
+      "requiredForProductSlugs": [
+        "semaglutide-sublingual-microdose",
+        "semaglutide-sublingual",
+        "semaglutide-injectable-microdose",
+        "semaglutide-injectable",
+        "semaglutide-daily-odt",
+        "tirzepatide-sublingual-microdose",
+        "tirzepatide-sublingual",
+        "tirzepatide-injectable-microdose",
+        "tirzepatide-injectable",
+        "tirzepatide-daily-odt"
+      ]
+    },
+    {
+      "slug": "womens-trt-initial-panel",
+      "name": "Women's TRT Initial Panel",
+      "tier": "required",
+      "markers": [
+        "CMP",
+        "CBC"
+      ],
+      "requirementNote": "Required for testosterone injections 12 months before starting",
+      "price": null,
+      "priceNyNj": null,
+      "collection": "lab_visit",
+      "featured": false,
+      "requiredForProductSlugs": [
+        "testosterone-gel-women",
+        "testosterone-cream-women",
+        "testosterone-cypionate-women",
+        "scream-cream"
+      ]
+    },
+    {
+      "slug": "womens-trt-maintenance-panel",
+      "name": "Women's TRT Maintenance Panel",
+      "tier": "required",
+      "markers": [
+        "CMP",
+        "CBC",
+        "TSH",
+        "Free T4",
+        "Testosterone (free and total)",
+        "Estradiol",
+        "LH and FSH",
+        "SHBG",
+        "DHEA Sulfate",
+        "Progesterone",
+        "Cortisol serum AM",
+        "Vitamin D"
+      ],
+      "requirementNote": "Required for testosterone injections or gel within 90 days then annually",
+      "price": null,
+      "priceNyNj": null,
+      "collection": "lab_visit",
+      "featured": false,
+      "requiredForProductSlugs": [
+        "testosterone-gel-women",
+        "testosterone-cream-women",
+        "testosterone-cypionate-women",
+        "scream-cream"
+      ]
+    },
+    {
+      "slug": "mens-trt-initial-panel",
+      "name": "Men's TRT Initial Panel",
+      "tier": "required",
+      "markers": [
+        "CMP",
+        "CBC",
+        "TSH",
+        "Free T4",
+        "Testosterone (free and total)",
+        "Estradiol",
+        "LH and FSH",
+        "SHBG",
+        "DHEA Sulfate",
+        "PSA (free and total)",
+        "Cortisol serum AM",
+        "Prolactin",
+        "Ferritin"
+      ],
+      "requirementNote": "Required for TRT + hCG + enclomiphene 6 months before starting",
+      "price": null,
+      "priceNyNj": null,
+      "collection": "lab_visit",
+      "featured": false,
+      "requiredForProductSlugs": [
+        "testosterone-cypionate",
+        "testosterone-cream",
+        "testosterone-capsules",
+        "enclomiphene",
+        "hcg"
+      ]
+    },
+    {
+      "slug": "mens-trt-maintenance-panel",
+      "name": "Men's TRT Maintenance Panel",
+      "tier": "required",
+      "markers": [
+        "CMP",
+        "CBC",
+        "Testosterone (total + free)",
+        "Estradiol",
+        "LH and FSH",
+        "SHBG",
+        "PSA (free and total)"
+      ],
+      "requirementNote": "Required for TRT + hCG + enclomiphene within 90 days then annually",
+      "price": null,
+      "priceNyNj": null,
+      "collection": "lab_visit",
+      "featured": false,
+      "requiredForProductSlugs": [
+        "testosterone-cypionate",
+        "testosterone-cream",
+        "testosterone-capsules",
+        "enclomiphene",
+        "hcg"
+      ]
+    },
+    {
+      "slug": "womens-hormonal-health-panel",
+      "name": "Women's Hormonal Health Panel",
+      "tier": "optional",
+      "markers": [
+        "Estradiol",
+        "FSH + LH",
+        "Testosterone Total",
+        "Testosterone Free",
+        "TSH",
+        "Free T3",
+        "Free T4",
+        "Progesterone",
+        "SHBG",
+        "Prolactin"
+      ],
+      "requirementNote": null,
+      "price": 24500,
+      "priceNyNj": 29500,
+      "collection": "lab_visit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "mens-hormonal-health-panel",
+      "name": "Men's Hormonal Health Panel",
+      "tier": "optional",
+      "markers": [
+        "Estradiol",
+        "FSH + LH",
+        "Testosterone Total",
+        "Testosterone Free",
+        "TSH",
+        "Free T3",
+        "Free T4",
+        "Progesterone",
+        "SHBG",
+        "Free PSA",
+        "Total PSA"
+      ],
+      "requirementNote": null,
+      "price": 24500,
+      "priceNyNj": 29500,
+      "collection": "lab_visit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "heart-health-inflammation-panel",
+      "name": "Heart Health & Inflammation Panel",
+      "tier": "optional",
+      "markers": [
+        "Lipid Panel with Ratios",
+        "hs-CRP",
+        "Lipo(a)",
+        "ApoB",
+        "Uric acid",
+        "Homocysteine"
+      ],
+      "requirementNote": null,
+      "price": 19500,
+      "priceNyNj": 24500,
+      "collection": "lab_visit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "metabolic-health-panel",
+      "name": "Metabolic Health Panel",
+      "tier": "optional",
+      "markers": [
+        "Comprehensive Metabolic Panel + Fasting Glucose",
+        "Fasting Insulin",
+        "Hemoglobin A1c",
+        "Leptin",
+        "CBC with Differential"
+      ],
+      "requirementNote": null,
+      "price": 14900,
+      "priceNyNj": 19900,
+      "collection": "lab_visit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "nutrient-health-panel",
+      "name": "Nutrient Health Panel",
+      "tier": "optional",
+      "markers": [
+        "Vitamin D",
+        "Vitamin B12",
+        "Folate (RBC for Quest",
+        "not for Bioreference)",
+        "Iron + TIBC",
+        "Ferritin",
+        "Magnesium (RBC)",
+        "Zinc"
+      ],
+      "requirementNote": null,
+      "price": 17500,
+      "priceNyNj": 22500,
+      "collection": "lab_visit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "growth-hormone-igf-1-panel",
+      "name": "Growth Hormone (IGF-1) Panel",
+      "tier": "advanced",
+      "markers": [
+        "IGF-1",
+        "Fasting Insulin",
+        "Comprehensive Metabolic Panel (CMP)"
+      ],
+      "requirementNote": null,
+      "price": 12900,
+      "priceNyNj": 12900,
+      "collection": "lab_visit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "guard-advanced-cardiovascular-panel",
+      "name": "Guard: Advanced Cardiovascular Panel",
+      "tier": "advanced",
+      "markers": [
+        "ApoE",
+        "sdLDL",
+        "Omega check",
+        "Heart Health & Inflammation Panel"
+      ],
+      "requirementNote": null,
+      "price": 34500,
+      "priceNyNj": null,
+      "collection": "lab_visit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "ignite-advanced-metabolic-panel",
+      "name": "Ignite: Advanced Metabolic Panel",
+      "tier": "advanced",
+      "markers": [
+        "HOMA-IR",
+        "Ghrelin",
+        "Adiponectin",
+        "Reverse T3",
+        "Metabolic Health Panel"
+      ],
+      "requirementNote": null,
+      "price": 59500,
+      "priceNyNj": null,
+      "collection": "lab_visit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "restore-advanced-stress-energy-panel",
+      "name": "Restore: Advanced Stress & Energy Panel",
+      "tier": "advanced",
+      "markers": [
+        "DHEA-S",
+        "MMA",
+        "Cortisol (urine)",
+        "Hormonal Health Panel"
+      ],
+      "requirementNote": null,
+      "price": 24900,
+      "priceNyNj": 34900,
+      "collection": "lab_visit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "defend-advanced-immune-panel",
+      "name": "Defend: Advanced Immune Panel",
+      "tier": "advanced",
+      "markers": [
+        "ANA Panel",
+        "CCP Antibody",
+        "TPO Antibodies",
+        "Thyroglobulin Antibodies",
+        "Zinc",
+        "Vitamin D",
+        "Hormonal Health Panel"
+      ],
+      "requirementNote": null,
+      "price": 34900,
+      "priceNyNj": 39900,
+      "collection": "lab_visit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "womens-fertility-panel",
+      "name": "Women's Fertility Panel",
+      "tier": "advanced",
+      "markers": [
+        "AMH",
+        "DHEA-S",
+        "Vitamin D",
+        "Ferritin",
+        "Women's Hormonal Health Panel"
+      ],
+      "requirementNote": null,
+      "price": 22500,
+      "priceNyNj": 32500,
+      "collection": "lab_visit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "womens-expert-fertility-panel",
+      "name": "Women's Expert Fertility Panel",
+      "tier": "advanced",
+      "markers": [
+        "AMH",
+        "DHEA-S",
+        "TPO Antibodies",
+        "Thyroglobulin Antibodies",
+        "ANA Panel",
+        "Selenium",
+        "Lipid Panel with Ratios",
+        "hs-CRP",
+        "Lipo(a)",
+        "Uric acid",
+        "Homocysteine",
+        "Women's Hormonal Health Panel",
+        "Metabolic Panel",
+        "Nutrition Panel"
+      ],
+      "requirementNote": null,
+      "price": 39500,
+      "priceNyNj": 59500,
+      "collection": "lab_visit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "detox-panel",
+      "name": "Detox Panel",
+      "tier": "advanced",
+      "markers": [
+        "Heavy Metals Panel (Arsenic",
+        "Cadmium",
+        "Cobalt",
+        "Lead",
+        "Mercury)",
+        "Glutathione"
+      ],
+      "requirementNote": null,
+      "price": 34900,
+      "priceNyNj": null,
+      "collection": "lab_visit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "sensitivity-advanced-food-allergy-panel",
+      "name": "Sensitivity: Advanced Food Allergy Panel",
+      "tier": "advanced",
+      "markers": [
+        "Food Allergy Profile with Reflexes"
+      ],
+      "requirementNote": null,
+      "price": 24900,
+      "priceNyNj": null,
+      "collection": "lab_visit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "extended-glp-1-metabolism-cardiovascular-companion-panel",
+      "name": "Extended: GLP-1 Metabolism & Cardiovascular Companion Panel",
+      "tier": "advanced",
+      "markers": [
+        "Metabolic Health Panel",
+        "Heart Health & Inflammation Panel",
+        "Required: GLP-1 Panel"
+      ],
+      "requirementNote": null,
+      "price": 21500,
+      "priceNyNj": 29000,
+      "collection": "lab_visit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "extended-glp-1-bone-health-panel",
+      "name": "Extended: GLP-1 Bone Health Panel",
+      "tier": "advanced",
+      "markers": [
+        "Collagen Cross-Linked N-Telopeptide (NTx)",
+        "Urine"
+      ],
+      "requirementNote": null,
+      "price": 34900,
+      "priceNyNj": null,
+      "collection": "lab_visit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "optional-sermorelin-thyroid-panel",
+      "name": "Optional: Sermorelin Thyroid Panel",
+      "tier": "advanced",
+      "markers": [
+        "TSH",
+        "Free T3",
+        "Free T4"
+      ],
+      "requirementNote": null,
+      "price": 12900,
+      "priceNyNj": 17900,
+      "collection": "lab_visit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "regulate-inflammation-panel",
+      "name": "Regulate: Inflammation Panel",
+      "tier": "advanced",
+      "markers": [
+        "Homocysteine",
+        "Uric acid",
+        "Ferritin",
+        "hs-CRP"
+      ],
+      "requirementNote": null,
+      "price": 14500,
+      "priceNyNj": 19500,
+      "collection": "lab_visit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "at-home-womens-hormone-essential-panel-1",
+      "name": "At-home Women's Hormone Essential Panel",
+      "tier": "at_home",
+      "markers": [
+        "FSH",
+        "LH",
+        "ESTRADIOL",
+        "PROLACTIN",
+        "TOTAL T",
+        "DHEA-S",
+        "FREE T4",
+        "PROGESTERONE"
+      ],
+      "requirementNote": "Women's Hormone Essential Panel (8 hormones)",
+      "price": 24750,
+      "priceNyNj": null,
+      "collection": "at_home_kit",
+      "featured": true,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "at-home-weight-loss-panel-2",
+      "name": "At-home Weight Loss Panel",
+      "tier": "at_home",
+      "markers": [
+        "CORTISOL",
+        "DHEA-S",
+        "ESTRADIOL",
+        "TSH",
+        "PROGESTERONE",
+        "TOTAL T",
+        "FREE T",
+        "SHBG",
+        "VITAMIN D",
+        "ALBUMIN"
+      ],
+      "requirementNote": null,
+      "price": 24750,
+      "priceNyNj": null,
+      "collection": "at_home_kit",
+      "featured": true,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "at-home-womens-hormone-basic-panel-3",
+      "name": "At-home Women's Hormone Basic Panel",
+      "tier": "at_home",
+      "markers": [
+        "FSH",
+        "LH",
+        "ESTRADIOL",
+        "TOTAL T",
+        "DHEA-S",
+        "PROGESTERONE"
+      ],
+      "requirementNote": "Women's Hormone Basic Panel (5 hormones)",
+      "price": 24750,
+      "priceNyNj": null,
+      "collection": "at_home_kit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "at-home-womens-hormone-and-thyroid-4",
+      "name": "At-home Women's Hormone and Thyroid",
+      "tier": "at_home",
+      "markers": [
+        "CORTISOL",
+        "DHEA-S",
+        "ESTRADIOL",
+        "FSH",
+        "PROGESTERONE",
+        "TOTAL T",
+        "TSH"
+      ],
+      "requirementNote": "Women's Hormone and Thyroid (7 hormones)",
+      "price": 24750,
+      "priceNyNj": null,
+      "collection": "at_home_kit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "at-home-mens-hormone-and-thyroid-panel-5",
+      "name": "At-home Men's Hormone and Thyroid Panel",
+      "tier": "at_home",
+      "markers": [
+        "CORTISOL",
+        "DHEA-S",
+        "ESTRADIOL",
+        "TOTAL T",
+        "FREE T",
+        "SHBG",
+        "ALBUMIN",
+        "LH",
+        "TSH"
+      ],
+      "requirementNote": null,
+      "price": 22600,
+      "priceNyNj": null,
+      "collection": "at_home_kit",
+      "featured": true,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "at-home-mens-hormone-and-thyroid-panel-40-6",
+      "name": "At-home Men's Hormone and Thyroid Panel > 40",
+      "tier": "at_home",
+      "markers": [
+        "CORTISOL",
+        "DHEA-S",
+        "ESTRADIOL",
+        "TOTAL T",
+        "FREE T",
+        "SHBG",
+        "ALBUMIN",
+        "LH",
+        "TSH",
+        "TPSA"
+      ],
+      "requirementNote": null,
+      "price": 22600,
+      "priceNyNj": null,
+      "collection": "at_home_kit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "at-home-expanded-cardiac-panel-7",
+      "name": "At-home Expanded Cardiac Panel",
+      "tier": "at_home",
+      "markers": [
+        "CHOLESTEROL",
+        "hsCRP",
+        "HDL",
+        "LDL (CALC)",
+        "Lp(a)",
+        "NTproBNP",
+        "TRIGLYCERIDES",
+        "C-PEP"
+      ],
+      "requirementNote": null,
+      "price": 15600,
+      "priceNyNj": null,
+      "collection": "at_home_kit",
+      "featured": true,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "at-home-expanded-inflammation-panel-8",
+      "name": "At-home Expanded Inflammation Panel",
+      "tier": "at_home",
+      "markers": [
+        "hsCRP",
+        "IgE",
+        "CORTISOL",
+        "VITAMIN D",
+        "NTproBNP",
+        "CYSTATIN C",
+        "VITAMIN B12",
+        "DHEA-S"
+      ],
+      "requirementNote": null,
+      "price": null,
+      "priceNyNj": null,
+      "collection": "at_home_kit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "at-home-mens-expanded-testosterone-panel-9",
+      "name": "At-home Men's Expanded Testosterone Panel",
+      "tier": "at_home",
+      "markers": [
+        "TOTAL T",
+        "FREE T",
+        "ALBUMIN",
+        "SHBG",
+        "ESTRADIOL",
+        "TPSA",
+        "HDL",
+        "LDL (CALC)",
+        "CHOLESTEROL",
+        "TRIGLYCERIDES",
+        "ALT"
+      ],
+      "requirementNote": null,
+      "price": 15650,
+      "priceNyNj": null,
+      "collection": "at_home_kit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "at-home-mens-basic-testosterone-panel-10",
+      "name": "At-home Men's Basic Testosterone Panel",
+      "tier": "at_home",
+      "markers": [
+        "TOTAL T",
+        "FREE T",
+        "ALBUMIN",
+        "SHBG",
+        "ESTRADIOL",
+        "TPSA",
+        "ALT"
+      ],
+      "requirementNote": null,
+      "price": 15650,
+      "priceNyNj": null,
+      "collection": "at_home_kit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "at-home-basic-thyroid-panel-11",
+      "name": "At-home Basic Thyroid Panel",
+      "tier": "at_home",
+      "markers": [
+        "FREE T3",
+        "FREE T4",
+        "TSH"
+      ],
+      "requirementNote": null,
+      "price": 15500,
+      "priceNyNj": null,
+      "collection": "at_home_kit",
+      "featured": true,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "at-home-expanded-thyroid-panel-12",
+      "name": "At-home Expanded Thyroid Panel",
+      "tier": "at_home",
+      "markers": [
+        "FREE T3",
+        "FREE T4",
+        "TOTAL T3",
+        "TOTAL T4",
+        "TSH",
+        "TPO ABS"
+      ],
+      "requirementNote": null,
+      "price": 15500,
+      "priceNyNj": null,
+      "collection": "at_home_kit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "at-home-basic-cardiac-panel-13",
+      "name": "At-home Basic Cardiac Panel",
+      "tier": "at_home",
+      "markers": [
+        "CHOLESTEROL",
+        "HDL",
+        "LDL (CALC)",
+        "Lp(a)",
+        "TRIGLYCERIDES"
+      ],
+      "requirementNote": null,
+      "price": 8900,
+      "priceNyNj": null,
+      "collection": "at_home_kit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "at-home-basic-inflammation-panel-14",
+      "name": "At-home Basic Inflammation Panel",
+      "tier": "at_home",
+      "markers": [
+        "hsCRP",
+        "IgE",
+        "CORTISOL",
+        "VITAMIN D",
+        "TSH"
+      ],
+      "requirementNote": null,
+      "price": 11400,
+      "priceNyNj": null,
+      "collection": "at_home_kit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "at-home-large-male-panel-15",
+      "name": "At-home Large Male Panel",
+      "tier": "at_home",
+      "markers": [
+        "TOTAL T",
+        "FREE T",
+        "ALB",
+        "SHBG",
+        "ESTRADIOL",
+        "LH",
+        "GGT",
+        "PROLACTIN",
+        "TPSA",
+        "HCT",
+        "HGB"
+      ],
+      "requirementNote": null,
+      "price": 15650,
+      "priceNyNj": null,
+      "collection": "at_home_kit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "at-home-large-female-panel-16",
+      "name": "At-home Large Female Panel",
+      "tier": "at_home",
+      "markers": [
+        "TOTAL T",
+        "FREE T",
+        "ALB",
+        "SHBG",
+        "GGT",
+        "DHEA-S",
+        "ESTRADIOL",
+        "PROGESTERONE",
+        "PROLACTIN",
+        "FSH",
+        "HCT",
+        "HGB"
+      ],
+      "requirementNote": null,
+      "price": 24750,
+      "priceNyNj": null,
+      "collection": "at_home_kit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "at-home-male-female-longevity-17",
+      "name": "At-home Male/Female Longevity",
+      "tier": "at_home",
+      "markers": [
+        "CHOLESTEROL",
+        "LDL",
+        "HDL",
+        "hsCRP",
+        "ALBUMIN",
+        "VITAMIN D",
+        "TRIGS",
+        "ESTRADIOL",
+        "PROGESTERONE",
+        "SHBG",
+        "TOTAL T",
+        "FREE T",
+        "FREE T3",
+        "TRIGS/HDL"
+      ],
+      "requirementNote": null,
+      "price": null,
+      "priceNyNj": null,
+      "collection": "at_home_kit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "at-home-heart-18",
+      "name": "At-home Heart",
+      "tier": "at_home",
+      "markers": [
+        "hsCRP",
+        "CHOLESTEROL",
+        "HDL",
+        "LDL",
+        "TRIGS",
+        "VLDL",
+        "ApoB",
+        "ApoA",
+        "TBILI"
+      ],
+      "requirementNote": null,
+      "price": 15600,
+      "priceNyNj": null,
+      "collection": "at_home_kit",
+      "featured": true,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "at-home-blood-sugar-19",
+      "name": "At-home Blood Sugar",
+      "tier": "at_home",
+      "markers": [
+        "A1c",
+        "CORTISOL",
+        "TSH",
+        "FREE T3",
+        "FREE T4",
+        "anti TPO",
+        "DHEA-S"
+      ],
+      "requirementNote": null,
+      "price": null,
+      "priceNyNj": null,
+      "collection": "at_home_kit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "at-home-lymph-20",
+      "name": "At-home Lymph",
+      "tier": "at_home",
+      "markers": [
+        "GGT",
+        "BUN",
+        "eGFR",
+        "CREATININE",
+        "DHEA-S"
+      ],
+      "requirementNote": null,
+      "price": null,
+      "priceNyNj": null,
+      "collection": "at_home_kit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "at-home-bone-21",
+      "name": "At-home Bone",
+      "tier": "at_home",
+      "markers": [
+        "VITAMIN B",
+        "VITAMIN D",
+        "CORTISOL"
+      ],
+      "requirementNote": null,
+      "price": null,
+      "priceNyNj": null,
+      "collection": "at_home_kit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "at-home-female-panel-22",
+      "name": "At-home Female Panel",
+      "tier": "at_home",
+      "markers": [
+        "LH",
+        "FSH",
+        "ESTRADIOL",
+        "PROGESTERONE",
+        "TOTAL T",
+        "FREE T",
+        "SHBG",
+        "ALB"
+      ],
+      "requirementNote": null,
+      "price": 24750,
+      "priceNyNj": null,
+      "collection": "at_home_kit",
+      "featured": true,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "at-home-male-panel-23",
+      "name": "At-home Male Panel",
+      "tier": "at_home",
+      "markers": [
+        "ESTRADIOL",
+        "LH",
+        "PROLACTIN",
+        "TOTAL T",
+        "FREE T",
+        "SHBG",
+        "ALB",
+        "DHEA-S",
+        "CORTISOL",
+        "TPSA"
+      ],
+      "requirementNote": null,
+      "price": 22600,
+      "priceNyNj": null,
+      "collection": "at_home_kit",
+      "featured": true,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "at-home-thyroid-panel-2-24",
+      "name": "At-home Thyroid Panel 2",
+      "tier": "at_home",
+      "markers": [
+        "TSH",
+        "FREE T4",
+        "FREE T3",
+        "anti TPO",
+        "CORTISOL"
+      ],
+      "requirementNote": null,
+      "price": 15500,
+      "priceNyNj": null,
+      "collection": "at_home_kit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "at-home-longevity-panel-2-25",
+      "name": "At-home Longevity Panel 2",
+      "tier": "at_home",
+      "markers": [
+        "CORTISOL",
+        "DHEA-S",
+        "hsCRP",
+        "Lp(a)",
+        "ApoB",
+        "VLDL",
+        "TRIGS",
+        "eGFR",
+        "CREATININE",
+        "TBILI"
+      ],
+      "requirementNote": null,
+      "price": null,
+      "priceNyNj": null,
+      "collection": "at_home_kit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "at-home-trt-quarterly-monthly-26",
+      "name": "At-home TRT Quarterly/Monthly",
+      "tier": "at_home",
+      "markers": [
+        "ESTRADIOL",
+        "LH",
+        "TOTAL T",
+        "FREE T",
+        "ALB",
+        "SHBG",
+        "HGB",
+        "HCT",
+        "PROLACTIN"
+      ],
+      "requirementNote": null,
+      "price": 15650,
+      "priceNyNj": null,
+      "collection": "at_home_kit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "at-home-trt-annual-27",
+      "name": "At-home TRT Annual",
+      "tier": "at_home",
+      "markers": [
+        "GGT",
+        "ESTRADIOL",
+        "TPSA",
+        "TOTAL T",
+        "FREE T",
+        "ALB",
+        "SHBG",
+        "HCT",
+        "HGB"
+      ],
+      "requirementNote": null,
+      "price": 15650,
+      "priceNyNj": null,
+      "collection": "at_home_kit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "at-home-trt-initial-28",
+      "name": "At-home TRT Initial",
+      "tier": "at_home",
+      "markers": [
+        "GGT",
+        "ESTRADIOL",
+        "FSH",
+        "LH",
+        "TPSA",
+        "TOTAL T",
+        "FREE T",
+        "ALB",
+        "SHBG",
+        "HCT",
+        "HGB"
+      ],
+      "requirementNote": null,
+      "price": 15650,
+      "priceNyNj": null,
+      "collection": "at_home_kit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "at-home-trt-standalone-29",
+      "name": "At-home TRT Standalone",
+      "tier": "at_home",
+      "markers": [
+        "TOTAL T"
+      ],
+      "requirementNote": null,
+      "price": 7500,
+      "priceNyNj": null,
+      "collection": "at_home_kit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "at-home-trt-initial-2-0-30",
+      "name": "At-home TRT Initial 2.0",
+      "tier": "at_home",
+      "markers": [
+        "SHBG",
+        "FREE T",
+        "HCT",
+        "HGB",
+        "TPSA",
+        "TOTAL T",
+        "TSH",
+        "GGT",
+        "ALB",
+        "LH",
+        "ESTRADIOL"
+      ],
+      "requirementNote": null,
+      "price": 15650,
+      "priceNyNj": null,
+      "collection": "at_home_kit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "at-home-trt-annual-2-0-31",
+      "name": "At-home TRT Annual 2.0",
+      "tier": "at_home",
+      "markers": [
+        "SHBG",
+        "FREE T",
+        "HCT",
+        "HGB",
+        "TPSA",
+        "TOTAL T",
+        "ALT",
+        "ALB",
+        "ESTRADIOL"
+      ],
+      "requirementNote": null,
+      "price": 15650,
+      "priceNyNj": null,
+      "collection": "at_home_kit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "at-home-trt-quarterly-2-0-32",
+      "name": "At-home TRT Quarterly 2.0",
+      "tier": "at_home",
+      "markers": [
+        "CORTISOL",
+        "SHBG",
+        "FREE T",
+        "HCT",
+        "HGB",
+        "TOTAL T",
+        "ALBUMIN",
+        "LH",
+        "ESTRADIOL",
+        "PROLACTIN"
+      ],
+      "requirementNote": null,
+      "price": 15650,
+      "priceNyNj": null,
+      "collection": "at_home_kit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "at-home-alt-standalone-33",
+      "name": "At-home ALT Standalone",
+      "tier": "at_home",
+      "markers": [
+        "ALT"
+      ],
+      "requirementNote": null,
+      "price": null,
+      "priceNyNj": null,
+      "collection": "at_home_kit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "at-home-tpsa-standalone-34",
+      "name": "At-home TPSA Standalone",
+      "tier": "at_home",
+      "markers": [
+        "TPSA"
+      ],
+      "requirementNote": null,
+      "price": 5200,
+      "priceNyNj": null,
+      "collection": "at_home_kit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "at-home-hct-hgb-standalone-35",
+      "name": "At-home HCT/HGB Standalone",
+      "tier": "at_home",
+      "markers": [
+        "HCT",
+        "HGB"
+      ],
+      "requirementNote": null,
+      "price": 3400,
+      "priceNyNj": null,
+      "collection": "at_home_kit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "at-home-trt-annual-v2-alb-constant-36",
+      "name": "At-home TRT Annual v2 (Alb Constant)",
+      "tier": "at_home",
+      "markers": [
+        "SHBG",
+        "HCT",
+        "FREE T (ALB CONSTANT)",
+        "HGB",
+        "TPSA",
+        "TOTAL T",
+        "ALT",
+        "ESTRADIOL"
+      ],
+      "requirementNote": null,
+      "price": 15650,
+      "priceNyNj": null,
+      "collection": "at_home_kit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "at-home-trt-quarterly-month-1-v2-alb-constant-37",
+      "name": "At-home TRT Quarterly/Month 1 v2 (Alb Constant)",
+      "tier": "at_home",
+      "markers": [
+        "SHBG",
+        "HCT",
+        "FREE T (ALB CONSTANT)",
+        "HGB",
+        "TOTAL T",
+        "LH",
+        "ESTRADIOL"
+      ],
+      "requirementNote": null,
+      "price": 15650,
+      "priceNyNj": null,
+      "collection": "at_home_kit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "at-home-trt-initial-v2-alb-constant-38",
+      "name": "At-home TRT Initial v2 (Alb Constant)",
+      "tier": "at_home",
+      "markers": [
+        "SHBG",
+        "HCT",
+        "FREE T (ALB CONSTANT)",
+        "HGB",
+        "TPSA",
+        "TOTAL T",
+        "ALT",
+        "LH",
+        "ESTRADIOL",
+        "PROLACTIN"
+      ],
+      "requirementNote": null,
+      "price": 15650,
+      "priceNyNj": null,
+      "collection": "at_home_kit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "at-home-trt-complete-39",
+      "name": "At-home TRT Complete",
+      "tier": "at_home",
+      "markers": [
+        "TOTAL T",
+        "FREE T",
+        "SHBG",
+        "ALB",
+        "HCT",
+        "HGB",
+        "TPSA",
+        "GGT",
+        "LH",
+        "ESTRADIOL",
+        "BUN",
+        "eGFR",
+        "CREATININE",
+        "DHEA-S"
+      ],
+      "requirementNote": null,
+      "price": 15650,
+      "priceNyNj": null,
+      "collection": "at_home_kit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "at-home-trt-basic-follow-up-40",
+      "name": "At-home TRT Basic Follow-Up",
+      "tier": "at_home",
+      "markers": [
+        "TOTAL T",
+        "ESTRADIOL",
+        "HCT",
+        "HGB",
+        "ALT"
+      ],
+      "requirementNote": null,
+      "price": 15650,
+      "priceNyNj": null,
+      "collection": "at_home_kit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "at-home-trt-initial-v2-41",
+      "name": "At-home TRT Initial v2",
+      "tier": "at_home",
+      "markers": [
+        "TOTAL T",
+        "FREE T",
+        "ALB",
+        "SHBG",
+        "HCT",
+        "HGB",
+        "GGT",
+        "LH",
+        "FSH",
+        "ESTRADIOL"
+      ],
+      "requirementNote": null,
+      "price": 15650,
+      "priceNyNj": null,
+      "collection": "at_home_kit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "at-home-trt-follow-up-42",
+      "name": "At-home TRT Follow-Up",
+      "tier": "at_home",
+      "markers": [
+        "SHBG",
+        "FREE T",
+        "HCT",
+        "HGB",
+        "TOTAL T",
+        "GGT",
+        "ALBUMIN"
+      ],
+      "requirementNote": null,
+      "price": 15650,
+      "priceNyNj": null,
+      "collection": "at_home_kit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "at-home-metabolic-panel-43",
+      "name": "At-home Metabolic Panel",
+      "tier": "at_home",
+      "markers": [
+        "CHOLESTEROL",
+        "TRIGLYCERIDES",
+        "HDL",
+        "GGT",
+        "hsCRP",
+        "CREATININE",
+        "ApoB",
+        "LDL",
+        "eGFR"
+      ],
+      "requirementNote": null,
+      "price": null,
+      "priceNyNj": null,
+      "collection": "at_home_kit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "at-home-basic-cardiac-and-lipid-panel-44",
+      "name": "At-home Basic Cardiac and Lipid Panel",
+      "tier": "at_home",
+      "markers": [
+        "ApoB",
+        "LDL/HDL RATIO",
+        "CHOLESTEROL",
+        "HDL",
+        "CHOL/HDL RATIO",
+        "TRIGLYCERIDES",
+        "VLDL",
+        "LDL (DIRECT)"
+      ],
+      "requirementNote": null,
+      "price": 8900,
+      "priceNyNj": null,
+      "collection": "at_home_kit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    },
+    {
+      "slug": "at-home-cardiac-and-lipid-panel-45",
+      "name": "At-home Cardiac and Lipid Panel",
+      "tier": "at_home",
+      "markers": [
+        "Lp(a)",
+        "ApoA",
+        "ApoB",
+        "CHOLESTEROL",
+        "HDL",
+        "CHOL/HDL RATIO",
+        "TRIGLYCERIDES",
+        "VLDL",
+        "LDL",
+        "LDL/HDL RATIO"
+      ],
+      "requirementNote": null,
+      "price": 15600,
+      "priceNyNj": null,
+      "collection": "at_home_kit",
+      "featured": false,
+      "requiredForProductSlugs": []
+    }
+  ]
+}

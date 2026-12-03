@@ -43,5 +43,5 @@ next-env.d.ts
 
 # Supplier data with wholesale costs and margins: kept out of git until approved
 /data/raw/
-/data/catalog.seed.json
+/data/costs.json
 /data/*.xlsx

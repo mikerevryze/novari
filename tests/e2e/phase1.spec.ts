@@ -22,7 +22,7 @@ test.describe("phase 1 at 390px", () => {
   test("mobile menu opens and links work", async ({ page }) => {
     await page.goto("/");
     await page.getByRole("button", { name: "Menu" }).click();
-    await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Shop" }).click();
+    await page.getByRole("navigation", { name: "Mobile" }).getByRole("link", { name: "Shop" }).click();
     await expect(page).toHaveURL(/\/shop$/);
   });
 

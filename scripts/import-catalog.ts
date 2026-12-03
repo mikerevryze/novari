@@ -9,11 +9,16 @@
  *   data/raw/*.json                                (row snapshots of the same sheets)
  *
  * Prices: supplier A "Example Client Price", supplier B "Pricing". Edit data/catalog.seed.json to change them.
+ * Wholesale costs go to data/costs.json, which is gitignored and never sent to the client.
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { CONTROLLED_SUBSTANCES, EXCLUDED_FROM_CATALOG } from "../lib/compliance";
-import type { CatalogSeed, SeedLabPanel, SeedProduct, SeedSupplierOffer, SeedVariant } from "../lib/catalog/types";
+import type { CatalogSeed, CostsFile, SeedLabPanel, SeedProduct, SeedSupplierOffer } from "../lib/catalog/types";
+
+type WorkVariant = { slug: string; label: string; price: number | null; supplierCost: number | null };
+type WorkProduct = Omit<SeedProduct, "variants"> & { variants: WorkVariant[]; alternates: SeedSupplierOffer[] };
+type WorkLab = SeedLabPanel & { supplierCost: number | null; supplierCostNyNj: number | null };
 import { cleanLabel, parseRestrictedStates, toCents } from "./import-helpers";
 import { CATEGORIES, FEATURED_TASSO_PANELS, PRODUCT_RULES, type ARow, type BRow } from "./catalog-map";
 
@@ -165,17 +170,18 @@ function parseB(rows: Rows, sheet: "main" | "trt", skipped: Skip[]): BRow[] {
 
 // ---------- labs ----------
 
-function parseALabs(rows: Rows): SeedLabPanel[] {
-  const panels: SeedLabPanel[] = [];
+function parseALabs(rows: Rows): WorkLab[] {
+  const panels: WorkLab[] = [];
   let tier: SeedLabPanel["tier"] | null = null;
-  let current: SeedLabPanel | null = null;
+  let current: WorkLab | null = null;
+  let sectionLabel = "";
   const tierFor: Record<string, SeedLabPanel["tier"]> = {
-    "COMPREHENSIVE PANELS": "comprehensive", "REQUIRED PANELS": "required", "OPTIONAL PANELS": "optional", "ADVANCED PANELS": "advanced",
+    "COMPREHENSIVE PANELS": "optional", "REQUIRED PANELS": "required", "OPTIONAL PANELS": "optional", "ADVANCED PANELS": "advanced",
   };
   for (const r of rows) {
     const label = cell(r, 1);
     if (isBlank(r)) { current = null; continue; }
-    if (tierFor[label]) { tier = tierFor[label]; current = null; continue; }
+    if (tierFor[label]) { tier = tierFor[label]; sectionLabel = label; current = null; continue; }
     if (!tier || label.startsWith("*") || label.startsWith("NY/NJ")) { current = null; continue; }
     const hasPrice = !!cell(r, 2);
     if (hasPrice) {
@@ -185,7 +191,7 @@ function parseALabs(rows: Rows): SeedLabPanel[] {
         slug: slugify(name), name, tier, markers: [], requirementNote: m ? capitalize(m[2]) : null,
         price: toCents(cell(r, 4)), priceNyNj: toCents(cell(r, 8)),
         supplierCost: toCents(cell(r, 2)), supplierCostNyNj: toCents(cell(r, 6)),
-        collection: "lab_visit", featured: false, requiredForProductSlugs: [],
+        collection: "lab_visit", featured: sectionLabel === "COMPREHENSIVE PANELS", requiredForProductSlugs: [],
       };
       panels.push(current);
       continue;
@@ -199,8 +205,8 @@ function parseALabs(rows: Rows): SeedLabPanel[] {
   return panels;
 }
 
-function parseTasso(rows: Rows): SeedLabPanel[] {
-  const out: SeedLabPanel[] = [];
+function parseTasso(rows: Rows): WorkLab[] {
+  const out: WorkLab[] = [];
   for (const r of rows) {
     const n = Number(cell(r, 0));
     if (!Number.isInteger(n) || n <= 0) continue;
@@ -242,7 +248,7 @@ async function main() {
   for (const r of aRows) if (excluded(r.product)) { usedA.add(r); skipped.push({ source: "A products", row: r.product, reason: "excluded by compliance rule" }); }
   for (const r of bRows) if (excluded(r.medication)) { usedB.add(r); skipped.push({ source: `B ${r.sheet}`, row: r.medication, reason: "excluded by compliance rule" }); }
 
-  const products: SeedProduct[] = [];
+  const products: WorkProduct[] = [];
   const warnings: string[] = [];
 
   for (const rule of PRODUCT_RULES) {
@@ -262,7 +268,7 @@ async function main() {
     }
 
     const supplier = aMatches.length ? "a" : "b";
-    let variants: SeedVariant[];
+    let variants: WorkVariant[];
     let alternates: SeedSupplierOffer[] = [];
     let restrictedStates: string[] = [];
 
@@ -326,7 +332,22 @@ async function main() {
   }
   if (labSlugs.size !== labPanels.length) warnings.push("duplicate lab panel slugs");
 
-  const seed: CatalogSeed = { generatedAt: new Date().toISOString(), categories: CATEGORIES, products, labPanels };
+  const generatedAt = new Date().toISOString();
+  const seed: CatalogSeed = {
+    generatedAt,
+    categories: CATEGORIES,
+    products: products.map(({ alternates: _a, variants, ...p }) => ({
+      ...p,
+      variants: variants.map(({ supplierCost: _c, ...v }) => v),
+    })),
+    labPanels: labPanels.map(({ supplierCost: _c, supplierCostNyNj: _n, ...l }) => l),
+  };
+  const costs: CostsFile = {
+    generatedAt,
+    variants: Object.fromEntries(products.flatMap((p) => p.variants.map((v) => [`${p.slug}/${v.slug}`, v.supplierCost]))),
+    offers: Object.fromEntries(products.filter((p) => p.alternates.length).map((p) => [p.slug, p.alternates])),
+    labs: Object.fromEntries(labPanels.map((l) => [l.slug, { supplierCost: l.supplierCost, supplierCostNyNj: l.supplierCostNyNj }])),
+  };
 
   // ---------- summary ----------
   console.log(`\nSource: ${sheets.source}\n`);
@@ -345,9 +366,9 @@ async function main() {
   console.log(`Variants with no price ([PRICE]): ${products.flatMap((p) => p.variants.filter((v) => v.price == null).map((v) => `${p.slug} ${v.label}`)).join("; ") || "none"}`);
 
   console.log("\nLab panels");
-  for (const t of ["comprehensive", "required", "optional", "advanced", "at_home"] as const) {
+  for (const t of ["required", "optional", "advanced", "at_home"] as const) {
     const ls = labPanels.filter((l) => l.tier === t);
-    console.log(`  ${t.padEnd(14)}${String(ls.length).padStart(3)}${t === "at_home" ? `  (${ls.filter((l) => l.featured).length} featured)` : ""}`);
+    console.log(`  ${t.padEnd(14)}${String(ls.length).padStart(3)}  (${ls.filter((l) => l.featured).length} featured)`);
   }
   console.log(`  no retail price: ${labPanels.filter((l) => l.price == null).length}`);
 
@@ -360,7 +381,8 @@ async function main() {
 
   if (!dryRun) {
     writeFileSync(path.join(DATA, "catalog.seed.json"), JSON.stringify(seed, null, 2) + "\n");
-    console.log("\nWrote data/catalog.seed.json");
+    writeFileSync(path.join(DATA, "costs.json"), JSON.stringify(costs, null, 2) + "\n");
+    console.log("\nWrote data/catalog.seed.json (retail, committed) and data/costs.json (wholesale, gitignored)");
   }
 }
 

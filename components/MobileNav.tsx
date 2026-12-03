@@ -19,7 +19,7 @@ export function MobileNav({ items }: { items: { href: string; label: string }[] 
         <span className="label">{open ? "Close" : "Menu"}</span>
       </button>
       {open && (
-        <nav id={menuId} aria-label="Main" className="absolute inset-x-0 top-16 border-b border-line bg-paper px-4 pb-4 shadow-sm">
+        <nav id={menuId} aria-label="Mobile" className="absolute inset-x-0 top-16 border-b border-line bg-paper px-4 pb-4 shadow-sm">
           <ul className="flex flex-col">
             {items.map((item) => (
               <li key={item.href}>

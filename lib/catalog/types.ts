@@ -1,4 +1,7 @@
-/** Shapes of data/catalog.seed.json. Fields marked server-only must never reach the client. */
+/**
+ * Shapes of data/catalog.seed.json (committed, retail data only) and data/costs.json
+ * (gitignored, wholesale costs). Cost data must never reach the client.
+ */
 
 export type Form =
   | "injection" | "oral" | "sublingual" | "cream" | "nasal" | "capsule" | "tablet" | "troche" | "patch";
@@ -16,11 +19,9 @@ export type SeedVariant = {
   label: string;
   /** Retail price in cents. null renders as [PRICE]. */
   price: number | null;
-  /** server-only */
-  supplierCost: number | null;
 };
 
-/** The other supplier's listing for the same product. server-only. */
+/** The other supplier's listing for the same product. Lives only in data/costs.json. */
 export type SeedSupplierOffer = { supplier: Supplier; label: string; supplierCost: number | null; supplierPrice: number | null };
 
 export type SeedProduct = {
@@ -39,11 +40,9 @@ export type SeedProduct = {
   supplier: Supplier;
   intakeSku: string;
   variants: SeedVariant[];
-  /** server-only */
-  alternates: SeedSupplierOffer[];
 };
 
-export type LabTier = "comprehensive" | "required" | "optional" | "advanced" | "at_home";
+export type LabTier = "required" | "optional" | "advanced" | "at_home";
 
 export type SeedLabPanel = {
   slug: string;
@@ -53,10 +52,6 @@ export type SeedLabPanel = {
   requirementNote: string | null;
   price: number | null;
   priceNyNj: number | null;
-  /** server-only */
-  supplierCost: number | null;
-  /** server-only */
-  supplierCostNyNj: number | null;
   collection: "lab_visit" | "at_home_kit";
   featured: boolean;
   requiredForProductSlugs: string[];
@@ -67,4 +62,12 @@ export type CatalogSeed = {
   categories: SeedCategory[];
   products: SeedProduct[];
   labPanels: SeedLabPanel[];
+};
+
+/** data/costs.json. Gitignored. Keys are "productSlug/variantSlug" for variants and lab slugs for labs. */
+export type CostsFile = {
+  generatedAt: string;
+  variants: Record<string, number | null>;
+  offers: Record<string, SeedSupplierOffer[]>;
+  labs: Record<string, { supplierCost: number | null; supplierCostNyNj: number | null }>;
 };

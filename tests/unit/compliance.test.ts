@@ -10,6 +10,8 @@ import {
 } from "@/lib/compliance";
 import * as home from "@/lib/copy/home";
 import * as site from "@/lib/copy/site";
+import { categoryCopy, labMeta, labsCopy, productMeta, shopCopy } from "@/lib/copy/catalog";
+import seed from "@/data/catalog.seed.json";
 
 const root = path.resolve(__dirname, "../..");
 
@@ -94,5 +96,29 @@ describe("marketing copy passes compliance", () => {
       .filter((x) => x.v.length)
       .map((x) => fmt(x.f, x.v));
     expect(failures).toEqual([]);
+  });
+});
+
+describe("catalog titles and meta use goal language", () => {
+  it("shop, category, product and lab meta contain no compound names or banned terms", () => {
+    const metas = [
+      shopCopy.title, shopCopy.description, labsCopy.title, labsCopy.description,
+      ...Object.values(categoryCopy).flatMap((c) => [c.title, c.description]),
+      ...seed.categories.flatMap((c) => Object.values(productMeta(c.slug))),
+      ...(["required", "optional", "advanced", "at_home"] as const).flatMap((t) => Object.values(labMeta(t))),
+    ];
+    expect(checkGoalSurface(metas.join("\n"))).toEqual([]);
+  });
+
+  it("category names contain no compound names", () => {
+    expect(findCompoundNames(seed.categories.map((c) => c.name).join("\n"))).toEqual([]);
+  });
+
+  it("catalog page metadata comes only from lib/copy/catalog (never product names)", () => {
+    for (const f of ["app/shop/[category]/[slug]/page.tsx", "app/labs/[slug]/page.tsx"]) {
+      const src = readFileSync(path.join(root, f), "utf8");
+      const meta = src.slice(src.indexOf("generateMetadata"), src.indexOf("export default"));
+      expect(meta).not.toMatch(/\.name\b/);
+    }
   });
 });
