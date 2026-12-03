@@ -1,5 +1,5 @@
 import {
-  boolean, integer, pgEnum, pgTable, primaryKey, serial, text, timestamp, uniqueIndex,
+  boolean, integer, jsonb, pgEnum, pgTable, primaryKey, serial, text, timestamp, uniqueIndex,
 } from "drizzle-orm/pg-core";
 
 // ---------- catalog (phase 2) ----------
@@ -96,4 +96,70 @@ export const seedRuns = pgTable("seed_runs", {
   ranAt: timestamp("ran_at").notNull().defaultNow(),
   seedGeneratedAt: text("seed_generated_at").notNull(),
   withCosts: boolean("with_costs").notNull(),
+});
+
+// ---------- auth (Auth.js Drizzle adapter tables) + members ----------
+
+
+
+export const users = pgTable("user", {
+  id: text("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  name: text("name"),
+  email: text("email").unique(),
+  emailVerified: timestamp("emailVerified", { mode: "date" }),
+  image: text("image"),
+  /** Two-letter state code, saved from the quiz or the catalog state picker. */
+  state: text("state"),
+  marketingOptIn: boolean("marketing_opt_in").notNull().default(false),
+  createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+});
+
+export const accounts = pgTable(
+  "account",
+  {
+    userId: text("userId").notNull().references(() => users.id, { onDelete: "cascade" }),
+    type: text("type").notNull(),
+    provider: text("provider").notNull(),
+    providerAccountId: text("providerAccountId").notNull(),
+    refresh_token: text("refresh_token"),
+    access_token: text("access_token"),
+    expires_at: integer("expires_at"),
+    token_type: text("token_type"),
+    scope: text("scope"),
+    id_token: text("id_token"),
+    session_state: text("session_state"),
+  },
+  (t) => [primaryKey({ columns: [t.provider, t.providerAccountId] })],
+);
+
+export const sessions = pgTable("session", {
+  sessionToken: text("sessionToken").primaryKey(),
+  userId: text("userId").notNull().references(() => users.id, { onDelete: "cascade" }),
+  expires: timestamp("expires", { mode: "date" }).notNull(),
+});
+
+export const verificationTokens = pgTable(
+  "verificationToken",
+  {
+    identifier: text("identifier").notNull(),
+    token: text("token").notNull(),
+    expires: timestamp("expires", { mode: "date" }).notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.identifier, t.token] })],
+);
+
+/**
+ * Saved quiz results. Stores ONLY goal tags and the result list (product slugs + reasons),
+ * never the raw answers. Attribution (studio, UTM) is kept so leads can be traced to a studio.
+ */
+export const quizResults = pgTable("quiz_results", {
+  id: serial("id").primaryKey(),
+  userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  goalTags: text("goal_tags").array().notNull(),
+  results: jsonb("results").$type<{ slug: string; reason: string }[]>().notNull(),
+  baselineLab: text("baseline_lab"),
+  state: text("state"),
+  studio: text("studio"),
+  utm: jsonb("utm").$type<Record<string, string>>(),
+  createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
 });

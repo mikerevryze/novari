@@ -60,6 +60,13 @@ Keep `data/costs.json` out of git. Copy it to the server that runs `db:seed` if 
 - Any landing URL with `utm_*` params stores them too (`proxy.ts`).
 - Every Start button links to `/intake`, which re-checks state availability on the server and redirects to `INTAKE_BASE_URL` with `sku`, `variant`, `state`, `studio` and UTM params. Swap the link-out for an API integration by implementing `IntakeProvider` in `lib/intake/index.ts`.
 
+## Quiz
+
+- 9 questions, one per screen (`lib/quiz/questions.ts`). Single-choice answers advance on tap. Answers stay in the tab's sessionStorage until the end, so a refresh keeps progress.
+- Scoring is deterministic and lives in `lib/quiz/rules.ts`: candidate products per goal, form filters, sex-specific options, and named score modifiers. `lib/quiz/score.ts` applies them. To change what the quiz shows, edit `rules.ts`; `tests/unit/quiz.test.ts` checks every slug exists and every constraint holds for all goals, sexes, form choices and states.
+- After question 9 the visitor can save results by email (or skip). Saving recomputes results on the server, creates the account, stores **only goal tags and the result list** (plus state and studio/UTM attribution) in `quiz_results`, and sends an Auth.js magic link. Opening the link signs them in and shows their saved results on any device.
+- Without `EMAIL_SERVER`, magic links are printed to the server console in development (`ALLOW_CONSOLE_EMAIL=1` allows it for a local production build).
+
 ## Cost data safety
 
 `lib/catalog/repo.ts` selects public columns explicitly and returns the types in `lib/catalog/public.ts`, which have no cost fields. `tests/unit/no-cost-leak.test.ts` fails if a cost field name appears in pages, components, the committed seed, client bundles or prerendered pages (run `npm run build` first to include the last two). The Playwright suite also checks live HTML and RSC payloads.
