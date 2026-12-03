@@ -40,3 +40,8 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 !.env.example
+
+# Supplier data with wholesale costs and margins: kept out of git until approved
+/data/raw/
+/data/catalog.seed.json
+/data/*.xlsx
