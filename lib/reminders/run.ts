@@ -6,6 +6,7 @@ import { and, eq, gte, inArray, isNotNull, lte } from "drizzle-orm";
 import type { Database } from "@/lib/catalog/query";
 import { checkIns, doseLogs, protocolItems, smsReminders, users } from "@/lib/db/schema";
 import { smsCopy } from "@/lib/sms/copy";
+import { recordSms } from "@/lib/sms/receive";
 import { slotsForDay } from "@/lib/tracker/schedule";
 import { localDate, localTime, zonedToUtc } from "@/lib/tracker/time";
 import type { ReminderProvider } from "./types";
@@ -32,6 +33,7 @@ export async function runReminders(database: Database, provider: ReminderProvide
     try {
       const { messageId } = await provider.send(phone, body);
       await database.update(smsReminders).set({ providerMessageId: messageId }).where(eq(smsReminders.id, row.id));
+      await recordSms(database, userId, "out", body, now);
       out.sent++;
     } catch (e) {
       // Remove the claim so the next run retries.

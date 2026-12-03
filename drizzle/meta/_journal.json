@@ -29,6 +29,13 @@
       "when": 1796306613750,
       "tag": "0003_tracker",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796308486144,
+      "tag": "0004_demo_texts",
+      "breakpoints": true
     }
   ]
 }

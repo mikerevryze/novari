@@ -14,7 +14,7 @@ const phone = () => `+1555${String(Math.floor(Math.random() * 1e7)).padStart(7, 
 async function member(context: BrowserContext, baseURL: string, extra: Record<string, unknown> = {}) {
   const id = randomUUID();
   const token = randomUUID();
-  await sql`insert into "user" ${sql({ id, email: `p5-${id}@example.com`, timezone: "UTC", ...extra })}`;
+  await sql`insert into "user" ${sql({ id, email: `p5-${id}@example.com`, timezone: "UTC", onboarded_at: new Date(), ...extra })}`;
   await sql`insert into session ("sessionToken", "userId", expires) values (${token}, ${id}, now() + interval '1 day')`;
   await context.addCookies([{ name: "authjs.session-token", value: token, url: baseURL }]);
   return { id, token };
@@ -203,5 +203,54 @@ test.describe("phase 5 member tracker at 390px", () => {
       await expect(page.getByRole("heading").first()).toBeVisible();
     }
     expect(outside).toEqual([]);
+  });
+
+  test("first sign-in shows the welcome step, which saves phone consent", async ({ page, context, baseURL }) => {
+    const { id } = await member(context, baseURL!, { onboarded_at: null });
+    await page.goto("/app");
+    await expect(page).toHaveURL(/\/app\/welcome$/);
+    await expect(page.getByText(/agree to get automated reminder texts/)).toBeVisible();
+    const num = phone();
+    await page.getByLabel("First name").fill("Jo");
+    await page.getByLabel("Mobile number").fill(num.slice(2));
+    await page.getByRole("button", { name: "Continue" }).click();
+    await expect(page).toHaveURL(/\/app\/protocol$/);
+    const [u] = await sql`select name, phone, sms_enabled, sms_consent_version, onboarded_at from "user" where id = ${id}`;
+    expect(u).toMatchObject({ name: "Jo", phone: num, sms_enabled: true, sms_consent_version: "2026-12-v1" });
+    expect(u.onboarded_at).not.toBeNull();
+    await page.goto("/app");
+    await expect(page).toHaveURL(/\/app$/);
+  });
+
+  test("text simulator: reminder now, reply 1, the dose is logged", async ({ page, context, baseURL }) => {
+    const { id } = await member(context, baseURL!, { phone: phone(), sms_enabled: true, sms_consent_at: new Date() });
+    const itemId = randomUUID();
+    await sql`insert into protocol_items (id, user_id, custom_name, dose_label, days_of_week, times, start_date, status)
+      values (${itemId}, ${id}, 'Item', 'x', '{0,1,2,3,4,5,6}', '{12:00}', current_date, 'active')`;
+    await page.goto("/app/texts");
+    await page.getByRole("button", { name: "Text me a dose reminder" }).click();
+    const convo = page.getByRole("region", { name: "Conversation" });
+    await expect(convo).toContainText("Time for your scheduled dose");
+    await page.getByLabel("Reply as a text").fill("1");
+    await page.getByRole("button", { name: "Send" }).click();
+    await expect(convo).toContainText("Logged");
+    expect((await sql`select source from dose_logs where protocol_item_id = ${itemId}`)[0]?.source).toBe("sms");
+    await page.getByRole("button", { name: "4 3 5 4 2 · check-in" }).click();
+    await page.getByRole("button", { name: "Send" }).click();
+    await expect(convo).toContainText("Check-in logged");
+  });
+
+  test("demo opens a signed-in member with sample history", async ({ page }) => {
+    await page.goto("/demo");
+    await page.getByRole("button", { name: "Open the demo" }).click();
+    await expect(page).toHaveURL(/\/app$/);
+    await expect(page.getByText(/Cycle \d+ · Day/)).toBeVisible();
+    await page.goto("/app/insights");
+    await expect(page.getByRole("region", { name: /Before and after/ }).first()).toBeVisible();
+    await page.goto("/app/texts");
+    await expect(page.getByRole("region", { name: "Conversation" })).toContainText("4 4 3 4 2 good day");
+    await expect(page.getByText(/As written on my label/).first()).toBeHidden(); // not on this page
+    await page.goto("/app/protocol");
+    await expect(page.getByText("As written on my label").first()).toBeVisible();
   });
 });

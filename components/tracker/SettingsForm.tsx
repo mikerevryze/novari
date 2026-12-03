@@ -1,7 +1,8 @@
 "use client";
 
-import { useId, useState, useTransition } from "react";
-import { saveSettings } from "@/app/app/actions";
+import { useRouter } from "next/navigation";
+import { useEffect, useId, useState, useTransition } from "react";
+import { finishWelcome, saveSettings } from "@/app/app/actions";
 import { buttonClass } from "@/components/Button";
 import { SMS_CONSENT_TEXT } from "@/lib/sms/copy";
 import { US_STATES } from "@/lib/states";
@@ -17,13 +18,24 @@ export const TIME_ZONES = [
 ] as const;
 
 type Props = {
+  /** Welcome step: "Continue" saves and moves on to the protocol, with a skip option. */
+  welcome?: boolean;
   initial: { name: string; state: string; timezone: string; phone: string; smsEnabled: boolean; checkInTime: string };
 };
 
 const input = "mt-2 block min-h-tap w-full rounded-button border border-line bg-paper px-4";
 
-export function SettingsForm({ initial }: Props) {
+export function SettingsForm({ initial, welcome = false }: Props) {
   const [v, setV] = useState(initial);
+  const router = useRouter();
+  // On the welcome step, start from the phone's own time zone when it's one we list.
+  useEffect(() => {
+    if (!welcome) return;
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    // The browser's zone is only known after hydration, so this has to run in an effect.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (TIME_ZONES.some(([z]) => z === tz)) setV((x) => ({ ...x, timezone: tz }));
+  }, [welcome]);
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
   const [pending, start] = useTransition();
@@ -40,15 +52,16 @@ export function SettingsForm({ initial }: Props) {
         e.preventDefault();
         setError(null);
         start(async () => {
-          const r = await saveSettings(v);
+          const r = welcome ? await finishWelcome(v) : await saveSettings(v);
           if (!r.ok) return setError(r.error);
+          if (welcome) return router.push("/app/protocol");
           setSaved(true);
         });
       }}
       className="space-y-8"
     >
       <fieldset className="space-y-4">
-        <legend className="text-xl font-semibold">Profile</legend>
+        <legend className="text-xl font-semibold">{welcome ? "About you" : "Profile"}</legend>
         <div>
           <label htmlFor={`${id}-name`} className="font-medium">First name</label>
           <input id={`${id}-name`} autoComplete="given-name" value={v.name} maxLength={100} onChange={(e) => set("name", e.target.value)} className={input} />
@@ -106,8 +119,21 @@ export function SettingsForm({ initial }: Props) {
       {error && <p role="alert" className="text-flare">{error}</p>}
       <div className="flex items-center gap-3">
         <button type="submit" disabled={pending} className={buttonClass("primary", "flex-1 sm:flex-none")}>
-          {pending ? "Saving…" : "Save settings"}
+          {pending ? "Saving…" : welcome ? "Continue" : "Save settings"}
         </button>
+        {welcome && (
+          <button
+            type="button"
+            disabled={pending}
+            onClick={() => start(async () => {
+              await finishWelcome(null);
+              router.push("/app/protocol");
+            })}
+            className="min-h-tap px-3 text-slate underline underline-offset-4"
+          >
+            Skip for now
+          </button>
+        )}
         {saved && <span role="status" className="label text-tide">Saved</span>}
       </div>
     </form>

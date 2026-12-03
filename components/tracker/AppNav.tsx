@@ -8,6 +8,7 @@ export const APP_NAV = [
   { href: "/app/protocol", label: "Protocol" },
   { href: "/app/log", label: "Log" },
   { href: "/app/insights", label: "Insights" },
+  { href: "/app/texts", label: "Texts" },
   { href: "/app/settings", label: "Settings" },
 ];
 

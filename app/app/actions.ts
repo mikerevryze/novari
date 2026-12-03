@@ -200,6 +200,18 @@ export async function saveSettings(input: z.input<typeof settingsSchema>): Promi
   return { ok: true };
 }
 
+/** The welcome step after first sign-in: saves the profile and texting choices (or skips them). */
+export async function finishWelcome(input: z.input<typeof settingsSchema> | null): Promise<ActionResult> {
+  const me = await member();
+  if (input) {
+    const r = await saveSettings({ ...input, smsEnabled: input.smsEnabled && !!input.phone?.trim() });
+    if (!r.ok) return r;
+  }
+  await db().update(users).set({ onboardedAt: new Date() }).where(eq(users.id, me.id));
+  refresh();
+  return { ok: true };
+}
+
 /** Permanently deletes the member and everything tied to them (rows cascade). */
 export async function deleteAccount(confirm: string): Promise<ActionResult> {
   const me = await member();

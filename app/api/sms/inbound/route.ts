@@ -2,7 +2,7 @@ import { timingSafeEqual } from "node:crypto";
 import { db } from "@/lib/db";
 import { getReminderProvider } from "@/lib/reminders";
 import { parseGhlInbound } from "@/lib/reminders/ghl";
-import { handleInbound } from "@/lib/sms/inbound";
+import { receiveText } from "@/lib/sms/receive";
 
 const safeEqual = (a: string, b: string) => {
   const x = Buffer.from(a);
@@ -23,12 +23,7 @@ export async function POST(request: Request) {
   const msg = parseGhlInbound(await request.json().catch(() => null));
   if (!msg) return Response.json({ error: "Missing phone or message" }, { status: 400 });
 
-  const result = await handleInbound(db(), msg);
-  try {
-    await getReminderProvider().send(msg.from, result.reply);
-  } catch (e) {
-    console.error("sms reply failed", (e as Error).message);
-  }
+  const result = await receiveText(db(), getReminderProvider(), msg);
   // Return only the action, never the member's data.
   return Response.json({ ok: true, action: result.action });
 }

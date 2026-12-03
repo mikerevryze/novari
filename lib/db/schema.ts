@@ -123,6 +123,10 @@ export const users = pgTable("user", {
   smsConsentVersion: text("sms_consent_version"),
   /** Local time ("20:00") for the daily check-in text. */
   checkInTime: text("check_in_time").notNull().default("20:00"),
+  /** Set when the member finishes (or skips) the welcome step after first sign-in. */
+  onboardedAt: timestamp("onboarded_at", { mode: "date" }),
+  /** Demo accounts made by /demo. Deleted after a day by the demo route. */
+  isDemo: boolean("is_demo").notNull().default(false),
 });
 
 export const accounts = pgTable(
@@ -340,4 +344,20 @@ export const smsReminders = pgTable(
     answeredAt: timestamp("answered_at", { mode: "date", withTimezone: true }),
   },
   (t) => [uniqueIndex("sms_reminders_slot_idx").on(t.userId, t.slotKey)],
+);
+
+/**
+ * Every text sent to or received from a member, for the in-app conversation view.
+ * Outbound bodies never name products; inbound bodies are whatever the member typed.
+ */
+export const smsMessages = pgTable(
+  "sms_messages",
+  {
+    id: serial("id").primaryKey(),
+    userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    direction: text("direction", { enum: ["in", "out"] }).notNull(),
+    body: text("body").notNull(),
+    createdAt: timestamp("created_at", { mode: "date", withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("sms_messages_user_idx").on(t.userId, t.createdAt)],
 );

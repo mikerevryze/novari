@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { ButtonLink } from "@/components/Button";
 import { ProgressRing } from "@/components/ProgressRing";
@@ -25,6 +26,7 @@ const clock = (d: Date, tz: string) => new Intl.DateTimeFormat("en-US", { timeZo
 
 async function Today() {
   const me = await requireMember("/app");
+  if (!me.onboardedAt) redirect("/app/welcome");
   const tz = me.timezone;
   const today = localDate(tz);
   const items = await getProtocol(me.id);

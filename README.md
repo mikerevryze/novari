@@ -92,6 +92,12 @@ Signed-in members (magic link at `/signin`) get `/app`:
 
 **Texts.** Members add a mobile number (consent wording shown beside it, time and version saved) and get dose and check-in reminders. They reply `1`/`2` or five numbers and the log updates. Setup, privacy and the GHL steps: `docs/sms-reminders.md`. Until GHL is connected, `REMINDER_PROVIDER=console` prints texts to the server log.
 
+**Welcome step.** On first sign-in, members land on `/app/welcome` to add their name, state, time zone and mobile number (the text consent sits beside the number), then add their protocol.
+
+**Texts tab.** `/app/texts` shows the text conversation. While `REMINDER_PROVIDER=console` (or for demo accounts) it doubles as a simulator: "Text me a dose reminder" sends one now, and the reply box acts as the member's phone.
+
+**Demo.** With `DEMO_MODE=1`, `/demo` creates a throwaway member (Alex) with about six weeks of sample doses, check-ins, measurements and texts, signs them in, and deletes demo accounts after a day. Turn it off for a real launch.
+
 **Health sync.** `POST /api/metrics/batch` takes up to 500 records, idempotent on (user, type, recordedAt, source), with a session cookie or `Authorization: Bearer <session token>`. Spec for the future app: `docs/mobile-sync.md`.
 
 ## Cost data safety

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 import { SignInForm } from "@/components/tracker/SignInForm";
 
@@ -15,6 +16,9 @@ export default function SignInPage({ searchParams }: PageProps<"/signin">) {
           <Form searchParams={searchParams} />
         </Suspense>
       </div>
+      <p className="mt-10 text-slate">
+        Just looking? <Link href="/demo" className="font-semibold text-midnight underline underline-offset-4">Open the demo</Link> with sample data.
+      </p>
     </section>
   );
 }
