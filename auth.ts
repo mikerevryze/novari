@@ -4,6 +4,7 @@ import { DrizzleAdapter } from "@auth/drizzle-adapter";
 import { createTransport } from "nodemailer";
 import { db } from "@/lib/db";
 import { accounts, sessions, users, verificationTokens } from "@/lib/db/schema";
+import { WIREFRAME, WIREFRAME_AUTH_SECRET } from "@/lib/wireframe";
 
 /**
  * Auth.js with email magic links (no passwords).
@@ -17,6 +18,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth(() => ({
     verificationTokensTable: verificationTokens,
   }),
   session: { strategy: "database" },
+  // A real AUTH_SECRET is required once there's a database; the wireframe falls back to a fixed one.
+  secret: process.env.AUTH_SECRET ?? (WIREFRAME ? WIREFRAME_AUTH_SECRET : undefined),
   trustHost: true,
   providers: [
     Nodemailer({
@@ -25,7 +28,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth(() => ({
       maxAge: 24 * 60 * 60,
       async sendVerificationRequest({ identifier, url, provider }) {
         if (!process.env.EMAIL_SERVER) {
-          if (process.env.NODE_ENV === "production" && !process.env.ALLOW_CONSOLE_EMAIL) {
+          if (process.env.NODE_ENV === "production" && !process.env.ALLOW_CONSOLE_EMAIL && !WIREFRAME) {
             throw new Error("EMAIL_SERVER is not configured");
           }
           console.log(`\n[magic link] ${identifier}\n${url}\n`);

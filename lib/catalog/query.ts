@@ -60,3 +60,8 @@ export async function queryProducts(d: Database): Promise<PublicProduct[]> {
   }));
 }
 
+
+/** Rows from `database.execute(sql...)`: an array on postgres-js, `{ rows }` on the in-memory PGlite driver. */
+export function executeRows<T>(result: unknown): T[] {
+  return Array.isArray(result) ? (result as T[]) : ((result as { rows: T[] }).rows ?? []);
+}

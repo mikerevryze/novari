@@ -21,7 +21,9 @@ Postgres 16 with the pgvector extension is expected. The chat migration runs `CR
 
 ## Deploying
 
-See `docs/deploy-vercel.md`. In short: add a Postgres database in Vercel, set `AUTH_SECRET` (and `DEMO_MODE=1`, `ALLOW_CONSOLE_EMAIL=1` for the mock-up), and redeploy. `npm run vercel-build` migrates, seeds an empty database and builds.
+See `docs/deploy-vercel.md`. With no env vars at all, the site deploys as a working wireframe on an in-memory database (data resets on restart; `/demo` is on). Add `DATABASE_URL` and `AUTH_SECRET` when it's time for real data: `npm run vercel-build` then migrates, seeds an empty database and builds.
+
+Locally, `npm run dev` without `DATABASE_URL` runs the same wireframe mode, with no Postgres install needed.
 
 ## Env vars
 

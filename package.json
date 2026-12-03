@@ -5,13 +5,13 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "vercel-build": "npm run db:deploy && next build",
+    "vercel-build": "node scripts/bundle-migrations.mjs --check && ([ -z \"$DATABASE_URL\" ] || npm run db:deploy) && next build",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "db:generate": "drizzle-kit generate",
+    "db:generate": "drizzle-kit generate && node scripts/bundle-migrations.mjs",
     "db:migrate": "drizzle-kit migrate",
     "db:deploy": "node scripts/check-deploy-env.mjs && drizzle-kit migrate && tsx scripts/seed.ts --if-empty && tsx scripts/ingest-library.ts",
     "catalog:import": "tsx scripts/import-catalog.ts",
@@ -22,6 +22,7 @@
   "dependencies": {
     "@anthropic-ai/sdk": "^1.16.0",
     "@auth/drizzle-adapter": "^1.11.3",
+    "@electric-sql/pglite": "0.4.6",
     "drizzle-orm": "^0.45.4",
     "next": "16.5.0",
     "next-auth": "^5.0.0-beta.32",
