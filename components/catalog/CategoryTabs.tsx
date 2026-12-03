@@ -4,7 +4,7 @@ import type { PublicCategory } from "@/lib/catalog/public";
 export function CategoryTabs({ categories, active }: { categories: PublicCategory[]; active: string | null }) {
   const tabs = [{ slug: null, name: "All" }, ...categories];
   return (
-    <nav aria-label="Categories" className="-mx-4 overflow-x-auto px-4">
+    <nav aria-label="Categories" className="no-scrollbar -mx-4 overflow-x-auto px-4 md:-mx-8 md:px-8">
       <ul className="flex w-max gap-2 pb-2">
         {tabs.map((t) => {
           const current = t.slug === active;
@@ -13,7 +13,7 @@ export function CategoryTabs({ categories, active }: { categories: PublicCategor
               <Link
                 href={t.slug ? `/shop/${t.slug}` : "/shop"}
                 aria-current={current ? "page" : undefined}
-                className={`inline-flex min-h-tap items-center whitespace-nowrap rounded-button border px-4 font-medium ${
+                className={`inline-flex min-h-tap items-center whitespace-nowrap rounded-full border px-5 font-medium transition-colors ${
                   current ? "border-midnight bg-midnight text-paper" : "border-line bg-paper text-midnight hover:border-midnight"
                 }`}
               >

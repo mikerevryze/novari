@@ -27,14 +27,14 @@ export function TypeCard({ type, showStats = true, className = "" }: { type: Nov
       {showStats && (
         <dl className="relative mt-6 space-y-3">
           {STATS.map(([k, label]) => (
-            <div key={k}>
-              <div className="flex justify-between font-mono text-xs uppercase tracking-widest text-paper/70">
-                <dt>{label}</dt>
-                <dd>{type.stats[k]}</dd>
-              </div>
-              <div className="mt-1 h-2 overflow-hidden rounded-full bg-paper/15" aria-hidden="true">
-                <div className="animate-fill h-full rounded-full bg-dawn" style={{ width: `${type.stats[k]}%` }} />
-              </div>
+            <div key={k} className="grid grid-cols-[1fr_auto] gap-y-1 font-mono text-xs uppercase tracking-widest text-paper/70">
+              <dt>{label}</dt>
+              <dd className="contents">
+                <span>{type.stats[k]}</span>
+                <span className="col-span-2 block h-2 overflow-hidden rounded-full bg-paper/15" aria-hidden="true">
+                  <span className="animate-fill block h-full rounded-full bg-dawn" style={{ width: `${type.stats[k]}%` }} />
+                </span>
+              </dd>
             </div>
           ))}
         </dl>

@@ -1,0 +1,141 @@
+{
+  "$comment": "Art slots used across the site. To use a final file, put it in public/art/ and change that slot's src (e.g. /art/goal-sleep.jpg). Keep width/height at the file's real pixel size and the same aspect ratio. Empty alt means the art is decorative. Placeholders come from scripts/generate-art.mjs.",
+  "slots": {
+    "hero-quiz": {
+      "src": "/art/placeholder/hero-quiz.svg",
+      "width": 1200,
+      "height": 1500,
+      "alt": "Person out for an early-morning run",
+      "kind": "photo",
+      "shot": "Adult in their 40s mid-stride on an early-morning run, warm low sun, shot from the side with room above for text."
+    },
+    "hero-catalog": {
+      "src": "/art/placeholder/hero-catalog.svg",
+      "width": 1200,
+      "height": 1500,
+      "alt": "A vial, a dropper bottle and tablets",
+      "kind": "render",
+      "shot": "Product group render: a vial, a dropper bottle and a few tablets floating on a warm sand gradient with soft shadows."
+    },
+    "goal-recovery": {
+      "src": "/art/placeholder/goal-recovery.svg",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Person stretching after a workout",
+      "kind": "photo",
+      "shot": "Adult 35 to 50 stretching or foam rolling after a gym session, natural light, real sweat, no posing."
+    },
+    "goal-sleep": {
+      "src": "/art/placeholder/goal-sleep.svg",
+      "width": 1600,
+      "height": 1200,
+      "alt": "A calm bedroom at night",
+      "kind": "photo",
+      "shot": "Calm bedroom at night, adult 30 to 55 reading or settling in under a warm lamp, deep navy tones."
+    },
+    "goal-energy": {
+      "src": "/art/placeholder/goal-energy.svg",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Person riding a bike at sunrise",
+      "kind": "photo",
+      "shot": "Adult 30 to 50 on a morning bike ride or run outdoors, bright amber sunrise light."
+    },
+    "goal-longevity": {
+      "src": "/art/placeholder/goal-longevity.svg",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Two people hiking a mountain trail",
+      "kind": "photo",
+      "shot": "Adults in their 50s hiking a ridge trail or sitting in a sauna, teal and green tones, candid."
+    },
+    "tracker-bg": {
+      "src": "/art/placeholder/tracker-bg.svg",
+      "width": 1600,
+      "height": 1200,
+      "alt": "",
+      "kind": "photo",
+      "shot": "Warm sauna interior with wood slats and soft steam, out of focus; a phone mockup sits on top."
+    },
+    "how-quiz": {
+      "src": "/art/placeholder/how-quiz.svg",
+      "width": 800,
+      "height": 800,
+      "alt": "",
+      "kind": "render",
+      "shot": "Phone showing quiz answer tiles, floating on a sand gradient with a soft shadow."
+    },
+    "how-provider": {
+      "src": "/art/placeholder/how-provider.svg",
+      "width": 800,
+      "height": 800,
+      "alt": "",
+      "kind": "render",
+      "shot": "Abstract provider review: a message card with a check mark on deep teal. No people, no white coats."
+    },
+    "how-ship": {
+      "src": "/art/placeholder/how-ship.svg",
+      "width": 800,
+      "height": 800,
+      "alt": "",
+      "kind": "render",
+      "shot": "Novari shipping box with motion lines on a clay gradient."
+    },
+    "render-vial": {
+      "src": "/art/placeholder/render-vial.svg",
+      "width": 1000,
+      "height": 1000,
+      "alt": "",
+      "kind": "render",
+      "shot": "Glass vial with navy cap and amber label, transparent background, soft drop shadow."
+    },
+    "render-dropper": {
+      "src": "/art/placeholder/render-dropper.svg",
+      "width": 1000,
+      "height": 1000,
+      "alt": "",
+      "kind": "render",
+      "shot": "Clay dropper bottle with cream label, transparent background, soft drop shadow."
+    },
+    "render-tablets": {
+      "src": "/art/placeholder/render-tablets.svg",
+      "width": 1000,
+      "height": 1000,
+      "alt": "",
+      "kind": "render",
+      "shot": "A few tablets and capsules in brand colors, transparent background, soft drop shadow."
+    },
+    "render-cream": {
+      "src": "/art/placeholder/render-cream.svg",
+      "width": 1000,
+      "height": 1000,
+      "alt": "",
+      "kind": "render",
+      "shot": "Cream jar with navy lid and teal label, transparent background, soft drop shadow."
+    },
+    "render-nasal": {
+      "src": "/art/placeholder/render-nasal.svg",
+      "width": 1000,
+      "height": 1000,
+      "alt": "",
+      "kind": "render",
+      "shot": "Nasal spray bottle with amber tip and teal label, transparent background, soft drop shadow."
+    },
+    "render-labkit": {
+      "src": "/art/placeholder/render-labkit.svg",
+      "width": 1000,
+      "height": 1000,
+      "alt": "",
+      "kind": "render",
+      "shot": "At-home lab kit box with a sample tube, transparent background, soft drop shadow."
+    },
+    "render-tubes": {
+      "src": "/art/placeholder/render-tubes.svg",
+      "width": 1000,
+      "height": 1000,
+      "alt": "",
+      "kind": "render",
+      "shot": "Three blood sample tubes in a small rack, transparent background, soft drop shadow."
+    }
+  }
+}

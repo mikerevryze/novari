@@ -119,3 +119,13 @@ Tokens live in `app/globals.css` (`@theme`). Tailwind's default palette is remov
 ## Compliance
 
 `lib/compliance.ts` holds the banned-word list, compound names, and standard disclaimers. `tests/unit/compliance.test.ts` scans `app/`, `components/`, `lib/copy/` and `content/` for banned terms, and the home page, root metadata and `app/start/` for compound names. Mandated disclaimer text is exempt only when it matches a `DISCLAIMERS` constant exactly, so import the constant rather than retyping it.
+
+## Design system
+
+- **Colors** (`app/globals.css`): navy `midnight`, amber `dawn`, plus warm panel tones `cream` (page background), `sand`, `clay` and `teal`. Each home goal has its own color world (`lib/design/worlds.ts`): Recovery clay, Sleep navy, Energy sand, Longevity teal. Product image areas use a tone per catalog category.
+- **Layout**: `shell` is the page container (up to 1360px). Panels use `rounded-panel` (32px); cards `rounded-card` (20px) with the `lift` hover.
+- **Buttons** (`components/Button.tsx`): pill shaped. `primary` is amber, one per screen; `glass` is the secondary on dark or photo panels. `arrow` adds the hover nudge.
+- **Motion**: Framer Motion (`motion` package) through `MotionProvider` (loads only DOM animation features; reduced motion turns off movement). `Reveal`/`RevealItem` fade and rise content on scroll. The header takes the color of the section under it: sections opt in with `data-header="dark" | "cream" | "sand" | "clay" | "teal"`.
+- **Art**: `<Art slot="...">` renders a named slot from `public/art/manifest.json` with next/image (lazy by default). See `docs/art-slots.md` for every slot, its size and the shot to source.
+- **Support contact**: `NOVARI_SUPPORT_EMAIL` and `NOVARI_SUPPORT_PHONE` (read at build). Empty values are hidden in the footer; the FAQ uses them when set.
+- **Home page compliance**: the home page is a goal surface, so its carousels show real catalog options grouped by form and category (price, availability, link) and never print compound names. Full names are on /shop.

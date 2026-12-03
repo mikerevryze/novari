@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ButtonLink } from "@/components/Button";
 import { Availability } from "@/components/catalog/Availability";
-import { formLabel, ProductCard } from "@/components/catalog/ProductCard";
+import { formLabel, ProductArt, ProductCard } from "@/components/catalog/ProductCard";
 import { ProductPurchase } from "@/components/catalog/ProductPurchase";
 import { getProducts } from "@/lib/catalog/repo";
 import { productMeta, productQuestions } from "@/lib/copy/catalog";
@@ -29,7 +29,7 @@ export default async function ProductPage({ params, searchParams }: PageProps<"/
   const questions = productQuestions(product);
 
   return (
-    <article className="mx-auto max-w-6xl px-4 py-8">
+    <article className="shell py-8">
       <nav aria-label="Breadcrumb" className="label text-slate">
         <Link href="/shop" className="underline-offset-4 hover:underline">Shop</Link> /{" "}
         <Link href={`/shop/${category}`} className="underline-offset-4 hover:underline">{product.categoryName}</Link>
@@ -37,11 +37,12 @@ export default async function ProductPage({ params, searchParams }: PageProps<"/
 
       <div className="mt-4 grid gap-8 md:grid-cols-[1fr_400px]">
         <div>
+          <ProductArt product={product} className="mb-8 aspect-[16/9] rounded-panel py-6 md:aspect-[2/1]" />
           <p className="label text-slate">
             {formLabel[product.form]}
             {product.supplyNote ? ` · ${product.supplyNote}` : ""}
           </p>
-          <h1 className="mt-2 text-3xl md:text-4xl">{product.name}</h1>
+          <h1 className="mt-2 text-4xl leading-tight md:text-6xl">{product.name}</h1>
           <p className="mt-3 text-lg text-slate">{product.summary}</p>
           <div className="mt-3">
             <Availability restrictedStates={product.restrictedStates} status={product.status} />
@@ -105,7 +106,7 @@ export default async function ProductPage({ params, searchParams }: PageProps<"/
       {related.length > 0 && (
         <section aria-labelledby="related-heading" className="mt-12">
           <h2 id="related-heading" className="text-xl">Related options</h2>
-          <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {related.map((p) => (
               <ProductCard key={p.slug} product={p} />
             ))}

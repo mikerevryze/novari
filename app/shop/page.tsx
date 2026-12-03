@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { CategoryTabs } from "@/components/catalog/CategoryTabs";
 import { ProductCard } from "@/components/catalog/ProductCard";
 import { StatePicker } from "@/components/catalog/StatePicker";
+import { StickyQuizCta } from "@/components/StickyQuizCta";
 import { getCategories, getProducts } from "@/lib/catalog/repo";
 import { shopCopy } from "@/lib/copy/catalog";
 import { DISCLAIMERS } from "@/lib/compliance";
@@ -13,12 +14,14 @@ export const metadata: Metadata = { title: shopCopy.title, description: shopCopy
 export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
   const categories = await getCategories();
   return (
-    <section className="mx-auto max-w-6xl px-4 py-10">
-      <p className="label text-slate">Shop</p>
-      <h1 className="mt-2 text-3xl md:text-4xl">{shopCopy.heading}</h1>
-      <p className="mt-3 max-w-2xl text-slate">{shopCopy.intro}</p>
-      <div className="mt-6">
-        <StatePicker prompt />
+    <section className="shell pb-16 pt-4 md:pt-6">
+      <div data-header="sand" className="rounded-panel bg-sand px-6 py-10 md:px-12 md:py-16">
+        <p className="label text-midnight/70">Shop</p>
+        <h1 className="mt-3 max-w-4xl text-4xl leading-[1.05] md:text-7xl">{shopCopy.heading}</h1>
+        <p className="mt-4 max-w-2xl text-lg text-midnight/80">{shopCopy.intro}</p>
+        <div className="mt-8 max-w-xl">
+          <StatePicker prompt />
+        </div>
       </div>
       <div className="mt-8">
         <CategoryTabs categories={categories} active={null} />
@@ -26,7 +29,8 @@ export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
       <Suspense fallback={<GridSkeleton />}>
         <FilteredGrid searchParams={searchParams} />
       </Suspense>
-      <p className="mt-10 text-sm text-slate">{DISCLAIMERS.product}</p>
+      <p className="mt-12 text-sm text-slate">{DISCLAIMERS.product}</p>
+      <StickyQuizCta />
     </section>
   );
 }
@@ -50,10 +54,10 @@ async function FilteredGrid({ searchParams }: { searchParams: PageProps<"/shop">
         if (!items.length) return null;
         return (
           <section key={c.slug} aria-labelledby={`cat-${c.slug}`} className="mt-10">
-            <h2 id={`cat-${c.slug}`} className="text-xl md:text-2xl">
+            <h2 id={`cat-${c.slug}`} className="text-2xl md:text-3xl">
               {c.name} <span className="font-mono text-base font-medium text-slate">{items.length}</span>
             </h2>
-            <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {items.map((p) => (
                 <ProductCard key={p.slug} product={p} />
               ))}
@@ -66,5 +70,5 @@ async function FilteredGrid({ searchParams }: { searchParams: PageProps<"/shop">
 }
 
 function GridSkeleton() {
-  return <div className="mt-10 h-64 rounded-card border border-line bg-paper" aria-hidden="true" />;
+  return <div className="mt-10 h-96 rounded-card bg-paper ring-1 ring-line" aria-hidden="true" />;
 }

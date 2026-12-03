@@ -1,4 +1,4 @@
-type LogoVariant = "light" | "dark" | "mono";
+type LogoVariant = "light" | "dark" | "mono" | "inherit";
 
 type LogoProps = {
   /** light = Midnight on light backgrounds, dark = Paper on Midnight, mono = one color (currentColor) everywhere */
@@ -13,6 +13,8 @@ const strokeClass: Record<LogoVariant, string> = {
   light: "text-midnight",
   dark: "text-paper",
   mono: "",
+  /** Takes the text color of its parent; the dot stays Dawn. */
+  inherit: "",
 };
 
 export function LogoMark({ variant = "light", size = 32, className = "" }: Omit<LogoProps, "wordmark">) {

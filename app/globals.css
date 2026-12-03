@@ -15,12 +15,18 @@
   --color-slate: #4b5266;
   --color-flare: #b93a2e;
   --color-line: #d5dbe3;
+  /* Warm secondary tones for color-blocked panels. Each goal has its own world. */
+  --color-cream: #fbf8f5;
+  --color-sand: #ead9c2;
+  --color-clay: #cf8a6b;
+  --color-teal: #0f4a48;
 
   --font-heading: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 
-  --radius-card: 16px;
+  --radius-card: 20px;
+  --radius-panel: 32px;
   --radius-button: 12px;
   --spacing-tap: 48px;
 }
@@ -34,10 +40,14 @@
   --slate: #4b5266;
   --flare: #b93a2e;
   --line: #d5dbe3;
+  --cream: #fbf8f5;
+  --sand: #ead9c2;
+  --clay: #cf8a6b;
+  --teal: #0f4a48;
 }
 
 body {
-  background: var(--mist);
+  background: var(--cream);
   color: var(--midnight);
   font-family: var(--font-sans);
 }
@@ -95,4 +105,61 @@ h1, h2, h3, h4 {
 }
 @media (prefers-reduced-motion: reduce) {
   .animate-rise, .animate-pop, .animate-fill { animation: none; }
+}
+
+/* Page container: wide (up to 1360px) with comfortable gutters. */
+@utility shell {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 85rem;
+  padding-inline: 1rem;
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+}
+
+/* Hover lift for cards and tiles. */
+@utility lift {
+  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 220ms ease;
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px -18px rgb(20 23 58 / 0.35);
+  }
+}
+
+/* Arrow inside a link or button nudges right on hover. */
+.nudge-parent:hover .nudge,
+.nudge-parent:focus-visible .nudge {
+  transform: translateX(4px);
+}
+.nudge {
+  display: inline-block;
+  transition: transform 200ms ease;
+}
+
+/* Hide horizontal scrollbars on carousels while keeping them scrollable. */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+@utility animate-spin-slow {
+  animation: spin-slow 18s linear infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+@utility animate-blink {
+  animation: blink 1s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-spin-slow, .animate-blink { animation: none; }
+  .lift:hover, .nudge-parent:hover .nudge { transform: none; }
 }

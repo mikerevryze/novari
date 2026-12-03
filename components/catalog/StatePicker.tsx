@@ -15,7 +15,7 @@ export function StatePicker({ prompt = false }: { prompt?: boolean }) {
       id={id}
       value={state ?? ""}
       onChange={(e) => setVisitorState(e.target.value)}
-      className="min-h-tap w-full rounded-button border border-line bg-paper px-3 font-medium sm:w-64"
+      className="min-h-tap w-full rounded-full border border-line bg-paper px-4 font-medium text-midnight sm:w-64"
     >
       <option value="" disabled>
         Choose your state
@@ -30,7 +30,7 @@ export function StatePicker({ prompt = false }: { prompt?: boolean }) {
 
   if (prompt && hydrated && !state) {
     return (
-      <div className="rounded-card border border-midnight bg-paper p-5" role="region" aria-label="Choose your state">
+      <div className="rounded-card bg-paper p-5 text-midnight shadow-lg" role="region" aria-label="Choose your state">
         <p className="label text-slate">Step 01</p>
         <label htmlFor={id} className="mt-2 block font-heading text-xl font-semibold">
           Where do you live?
@@ -43,7 +43,7 @@ export function StatePicker({ prompt = false }: { prompt?: boolean }) {
 
   return (
     <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-      <label htmlFor={id} className="label text-slate">
+      <label htmlFor={id} className="label opacity-80">
         Your state
       </label>
       {select}

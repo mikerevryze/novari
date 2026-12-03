@@ -27,7 +27,11 @@ export const footerLinks = {
   ],
 };
 
+/**
+ * Support contact, from env (NOVARI_SUPPORT_EMAIL, NOVARI_SUPPORT_PHONE). Server-only values;
+ * anything left empty is hidden.
+ */
 export const support = {
-  email: "[PLACEHOLDER]",
-  phone: "[PLACEHOLDER]",
+  email: process.env.NOVARI_SUPPORT_EMAIL?.trim() ?? "",
+  phone: process.env.NOVARI_SUPPORT_PHONE?.trim() ?? "",
 };

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7a688"/><stop offset="1" stop-color="#CF8A6B"/></linearGradient><filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter></defs>
+    <rect width="400" height="400" fill="url(#bg)"/>
+    <path d="M30 150 H110" stroke="#FBF8F5" stroke-width="8" stroke-linecap="round" opacity="0.8"/><path d="M30 190 H90" stroke="#FBF8F5" stroke-width="8" stroke-linecap="round" opacity="0.6000000000000001"/><path d="M30 230 H70" stroke="#FBF8F5" stroke-width="8" stroke-linecap="round" opacity="0.4"/>
+    <g transform="translate(230 220)"><ellipse cx="0" cy="110" rx="130" ry="14" fill="#14173A" opacity="0.35" filter="url(#blur)"/>
+    <path d="M-120 -40 L0 -90 L120 -40 L0 10 Z" fill="#f0c9b3"/><path d="M-120 -40 L0 10 L0 110 L-120 60 Z" fill="#FBF8F5"/><path d="M120 -40 L0 10 L0 110 L120 60 Z" fill="#e7b89c"/>
+    <path d="M-60 -65 L60 -15" stroke="#FFB23E" stroke-width="14"/>
+    <g transform="translate(-60 40) skewY(22) scale(.5)"><path d="M-30 40 V-30 L30 40 V5" fill="none" stroke="#14173A" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="-30" r="12" fill="#FFB23E"/></g></g></svg>

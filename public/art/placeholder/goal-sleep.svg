@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262b62"/><stop offset="1" stop-color="#0b0d24"/></linearGradient><radialGradient id="halo"><stop offset="0" stop-color="#8e95ff" stop-opacity=".9"/><stop offset="1" stop-color="#8e95ff" stop-opacity="0"/></radialGradient></defs>
+    <rect width="800" height="600" fill="url(#bg)"/>
+    <circle cx="590" cy="170" r="190" fill="url(#halo)"/>
+    <circle cx="590" cy="170" r="72" fill="#FBF8F5"/><circle cx="622" cy="148" r="64" fill="#1b1f4c"/>
+    <circle cx="120" cy="90" r="4" fill="#FBF8F5" opacity=".8"/><circle cx="220" cy="160" r="2.5" fill="#FBF8F5" opacity=".8"/><circle cx="330" cy="70" r="2.5" fill="#FBF8F5" opacity=".8"/><circle cx="420" cy="200" r="4" fill="#FBF8F5" opacity=".8"/><circle cx="700" cy="330" r="2.5" fill="#FBF8F5" opacity=".8"/><circle cx="80" cy="260" r="2.5" fill="#FBF8F5" opacity=".8"/><circle cx="500" cy="110" r="4" fill="#FBF8F5" opacity=".8"/><circle cx="260" cy="300" r="2.5" fill="#FBF8F5" opacity=".8"/>
+    <path d="M0 440 C 200 380 380 470 800 400 V600 H0 Z" fill="#2a2f66"/>
+    <path d="M0 500 C 220 450 460 540 800 480 V600 H0 Z" fill="#EAD9C2" opacity=".9"/>
+    <rect x="90" y="430" width="250" height="70" rx="35" fill="#FBF8F5"/></svg>

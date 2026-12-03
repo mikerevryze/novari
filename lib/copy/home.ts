@@ -78,3 +78,39 @@ export const faq = [
     a: "Email [PLACEHOLDER] or call [PLACEHOLDER].",
   },
 ];
+
+/** Hero bento tiles. */
+export const bento = {
+  quiz: { kicker: "2-minute quiz", title: "What's your Novari type?", href: "/quiz" },
+  catalog: { kicker: "The catalog", title: "Browse every option by goal.", href: "/shop" },
+  badge: "Provider reviewed · Ships to your door · ",
+  pillsLabel: "Shop by goal",
+};
+
+/** One full-bleed panel per goal. */
+export const goalPanels = {
+  primary: "Get started",
+  secondary: "Is this right for me?",
+  carouselLabel: (goal: string) => `Ways to take it for ${goal.toLowerCase()}`,
+  options: (n: number) => `${n} ${n === 1 ? "option" : "options"}`,
+};
+
+export const askPreview = {
+  kicker: "Ask Novari",
+  heading: "Questions at 2 a.m.? Ask Novari.",
+  body: "Plain answers from the Novari library, with the source for every answer. Educational only.",
+  question: "How does Novari work?",
+  answer:
+    "You take a 2-minute quiz. A licensed provider reviews your goals. If a provider decides a prescription fits, a licensed U.S. compounding pharmacy prepares it and ships it to your door.",
+  source: "How Novari works",
+  cta: { label: "Ask a question", href: "/learn" },
+};
+
+export const quizPreview = {
+  kicker: "The Novari quiz",
+  heading: "What's your Novari type?",
+  body: "A few quick taps about your goals and your week. Get your type, a short list worth talking through with a provider, and a card to send your friends.",
+  cta: { label: "Find my type", href: "/quiz" },
+};
+
+export const trackerCta = { label: "Try the demo tracker", href: "/demo" };
