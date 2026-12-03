@@ -172,6 +172,28 @@ describe("chat pipeline", () => {
     expect(seen!.system).toMatch(/Never give a dose/);
   });
 
+  it("links products it names to their pages", async () => {
+    const t = await ask("What options are there for sleep?");
+    expect(t.text).toContain("[Sleep thing](/shop/sleep/sleep-thing)");
+  });
+
+  it("can see the visitor's quiz results and link the matches", async () => {
+    const quiz = { typeTitle: "The Wired Night Owl", goals: ["Sleep"], matches: [{ slug: "sleep-thing", reason: "Picked for sleep." }], baselineLab: null };
+    let seen: ModelRequest | null = null;
+    const spy: ChatModel = { id: "spy", async *respond(req) { seen = req; yield* new MockChatModel(0).respond(req); } };
+    const t = await collect(runChat({ question: "What did my quiz say?", history: [], state: "TX", productSlug: null, quiz }, deps({ model: spy })));
+    expect(t.text).toContain("The Wired Night Owl");
+    expect(t.text).toContain("[Sleep thing](/shop/sleep/sleep-thing)");
+    expect(t.products).toBe(1);
+    expect(seen!.context).toContain("The visitor's quiz results");
+    expect(seen!.context).toContain("Sleep thing (url: /shop/sleep/sleep-thing)");
+    expect(findBannedTerms(t.text)).toEqual([]);
+    expect(t.text.toLowerCase()).not.toMatch(/recommend|right for you/);
+    // Without a quiz question, the results are context only: no quiz cards.
+    const other = await collect(runChat({ question: "What are peptides?", history: [], state: null, productSlug: null, quiz }, deps()));
+    expect(other.products).toBe(0);
+  });
+
   it("citedSources ignores passages the answer did not cite", () => {
     const ps = [passage("a", "x"), passage("b", "y"), passage("a", "z")];
     expect(citedSources("See [3] and [1].", ps).map((c) => c.slug)).toEqual(["a"]);

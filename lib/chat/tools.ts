@@ -32,9 +32,10 @@ export function goalsIn(text: string): GoalTag[] {
   return (Object.keys(GOAL_WORDS) as GoalTag[]).filter((g) => GOAL_WORDS[g].test(text));
 }
 
-const href = (p: PublicProduct) => `/shop/${p.categorySlug}/${p.slug}`;
+export const productHref = (p: PublicProduct) => `/shop/${p.categorySlug}/${p.slug}`;
+const href = productHref;
 
-function card(p: PublicProduct, state: string | null): ProductCardData {
+export function toCard(p: PublicProduct, state: string | null): ProductCardData {
   return {
     slug: p.slug,
     name: p.name,
@@ -73,7 +74,7 @@ export function catalogTools(loadProducts: () => Promise<PublicProduct[]>, defau
       hits.sort((a, b) => Number(st ? !isAvailableIn(a.restrictedStates, st) : 0) - Number(st ? !isAvailableIn(b.restrictedStates, st) : 0));
       const top = hits.slice(0, 5);
       return {
-        cards: top.map((p) => card(p, st)),
+        cards: top.map((p) => toCard(p, st)),
         result: {
           state: st,
           results: top.map((p) => ({
@@ -100,7 +101,7 @@ export function catalogTools(loadProducts: () => Promise<PublicProduct[]>, defau
       const p = (await loadProducts()).find((x) => x.slug === slug);
       if (!p) return { cards: [], result: { error: `No product with slug ${slug}` } };
       return {
-        cards: [card(p, defaultState)],
+        cards: [toCard(p, defaultState)],
         result: {
           slug: p.slug,
           name: p.name,

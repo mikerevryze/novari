@@ -5,6 +5,7 @@ import { getEmbeddingProvider } from "@/lib/chat/embeddings";
 import { ensureThread, saveTurn, threadTurns } from "@/lib/chat/history";
 import { getChatModel } from "@/lib/chat/models";
 import { runChat, type ChatEvent, type Citation } from "@/lib/chat/pipeline";
+import { quizFromAnswers, savedQuiz } from "@/lib/chat/quiz-context";
 import { clientKey, takeAnonymousToken } from "@/lib/chat/rate-limit";
 import { retrieve } from "@/lib/chat/retrieve";
 import { db } from "@/lib/db";
@@ -19,6 +20,8 @@ const bodySchema = z.object({
   threadId: z.string().max(64).nullish(),
   productSlug: z.string().max(100).nullish(),
   state: z.string().nullish(),
+  /** A finished quiz from this tab (visitors). Validated and recomputed on the server, never stored. */
+  quizAnswers: z.unknown().optional(),
 });
 
 /**
@@ -51,6 +54,10 @@ export async function POST(request: Request) {
     await saveTurn(threadId, "user", body.question);
   }
 
+  // The quiz just taken in this tab wins; otherwise a member's latest saved result.
+  const quiz =
+    (body.quizAnswers ? quizFromAnswers(body.quizAnswers, await getProducts()) : null) ?? (userId ? await savedQuiz(db(), userId) : null);
+
   const model = getChatModel();
   const provider = getEmbeddingProvider();
   const events = runChat(
@@ -59,6 +66,7 @@ export async function POST(request: Request) {
       history,
       state: isStateCode(body.state) ? body.state : null,
       productSlug: body.productSlug ?? null,
+      quiz,
     },
     { model, retrieve: (q) => retrieve(db(), provider, q), loadProducts: getProducts },
   );

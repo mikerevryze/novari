@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { useVisitorState } from "@/components/catalog/visitor-state";
 import { LogoMark } from "@/components/Logo";
 import { learnCopy as c } from "@/lib/copy/learn";
+import { isComplete, loadQuiz } from "@/lib/quiz/storage";
 import { useChat, type InitialMessage, type UiMessage } from "./useChat";
 
 type Props = {
@@ -13,10 +14,15 @@ type Props = {
   signedIn: boolean;
   product: { slug: string; name: string } | null;
   library?: { slug: string; title: string; summary: string }[];
+  /** A member with a saved quiz result. Visitors who finished the quiz in this tab are detected in the browser. */
+  hasSavedQuiz?: boolean;
 };
 
+const QUIZ_STARTER = "What did my quiz say?";
+const noopSubscribe = () => () => {};
+
 /** Ask Novari: a full-height chat in the style people know from ChatGPT and Claude. */
-export function Chat({ initial, threadId, signedIn, product: initialProduct, library = [] }: Props) {
+export function Chat({ initial, threadId, signedIn, product: initialProduct, library = [], hasSavedQuiz = false }: Props) {
   const state = useVisitorState();
   const [product, setProduct] = useState(initialProduct);
   const { messages, busy, error, ask, reset, stop } = useChat({ initial, threadId, productSlug: product?.slug ?? null, state });
@@ -35,7 +41,12 @@ export function Chat({ initial, threadId, signedIn, product: initialProduct, lib
     void ask(q);
   };
 
-  const starters = product ? [`What does the research say about ${product.name}?`, "Do I need labs first?", ...c.starters.slice(0, 2)] : c.starters;
+  const quizInTab = useSyncExternalStore(noopSubscribe, () => {
+    const q = loadQuiz();
+    return !!(q?.done && isComplete(q.answers));
+  }, () => false);
+  const base = product ? [`What does the research say about ${product.name}?`, "Do I need labs first?", ...c.starters.slice(0, 2)] : c.starters;
+  const starters = hasSavedQuiz || quizInTab ? [QUIZ_STARTER, ...base.slice(0, 3)] : base;
 
   const composer = (
     <Composer

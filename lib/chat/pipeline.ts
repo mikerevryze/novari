@@ -4,11 +4,12 @@
  * script and unit tests.
  */
 import type { PublicProduct } from "@/lib/catalog/public";
-import type { ChatModel, ChatTurn } from "./model";
+import type { ChatModel, ChatTurn, ResolvedQuiz } from "./model";
 import { contextBlock, SYSTEM_PROMPT } from "./prompt";
 import type { Passage } from "./retrieve";
 import { classifyQuestion, SAFETY_COPY, type SafetyRoute } from "./safety";
-import { catalogTools, type ProductCardData } from "./tools";
+import { asksAboutQuiz, type QuizContext } from "./quiz-context";
+import { catalogTools, productHref, toCard, type ProductCardData } from "./tools";
 
 export type Citation = { slug: string; title: string; href: string; /** The [n] markers in the answer that point to this source. */ markers?: number[] };
 export type Notice = {
@@ -31,6 +32,8 @@ export type ChatInput = {
   history: ChatTurn[];
   state: string | null;
   productSlug: string | null;
+  /** The visitor's latest quiz result, if any. */
+  quiz?: QuizContext | null;
 };
 
 export type ChatDeps = {
@@ -75,7 +78,25 @@ export async function* runChat(input: ChatInput, deps: ChatDeps): AsyncGenerator
     return;
   }
 
-  const product = input.productSlug ? ((await deps.loadProducts()).find((p) => p.slug === input.productSlug) ?? null) : null;
+  const all = await deps.loadProducts();
+  const product = input.productSlug ? (all.find((p) => p.slug === input.productSlug) ?? null) : null;
+
+  // Quiz matches with names and links, so the answer can refer to and link them.
+  let quiz: ResolvedQuiz | null = null;
+  if (input.quiz) {
+    const matched = input.quiz.matches.flatMap((m) => {
+      const p = all.find((x) => x.slug === m.slug);
+      return p ? [{ product: p, reason: m.reason }] : [];
+    });
+    quiz = {
+      typeTitle: input.quiz.typeTitle,
+      goals: input.quiz.goals,
+      matches: matched.map(({ product: p, reason }) => ({ name: p.name, href: productHref(p), reason })),
+      baselineLab: input.quiz.baselineLab,
+      asked: asksAboutQuiz(input.question),
+    };
+    if (quiz.asked && matched.length) yield { type: "products", items: matched.map(({ product: p }) => toCard(p, input.state)) };
+  }
   // Product context helps retrieval for short follow-ups like "what does the research say?"
   const passages = await deps.retrieve(product ? `${product.name}. ${input.question}` : input.question);
   const tools = catalogTools(deps.loadProducts, input.state);
@@ -84,10 +105,11 @@ export async function* runChat(input: ChatInput, deps: ChatDeps): AsyncGenerator
   for await (const ev of deps.model.respond({
     system: SYSTEM_PROMPT,
     history: input.history.slice(-8),
-    context: contextBlock(passages, { productName: product?.name, state: input.state, route }),
+    context: contextBlock(passages, { productName: product?.name, productHref: product ? productHref(product) : null, state: input.state, route, quiz }),
     question: input.question,
     tools,
     passages,
+    quiz,
   })) {
     if (ev.type === "text") {
       text += ev.text;

@@ -3,6 +3,7 @@
 import { useCallback, useRef, useState } from "react";
 import type { ChatEvent, Citation, Notice } from "@/lib/chat/pipeline";
 import type { ProductCardData } from "@/lib/chat/tools";
+import { isComplete, loadQuiz } from "@/lib/quiz/storage";
 
 export type UiMessage = {
   id: string;
@@ -22,6 +23,12 @@ export function toUi(m: { role: "user" | "assistant"; content: string; citations
 }
 
 /** Streams answers from POST /api/chat (newline-delimited JSON). */
+/** Answers from a quiz finished in this tab, so the chat can talk about the results. */
+function finishedQuiz() {
+  const q = loadQuiz();
+  return q?.done && isComplete(q.answers) ? q.answers : undefined;
+}
+
 export type InitialMessage = { role: "user" | "assistant"; content: string; citations: Citation[] };
 
 export function useChat(opts: { initial: InitialMessage[]; threadId: string | null; productSlug: string | null; state: string | null }) {
@@ -49,7 +56,7 @@ export function useChat(opts: { initial: InitialMessage[]; threadId: string | nu
         const res = await fetch("/api/chat", {
           method: "POST",
           headers: { "content-type": "application/json" },
-          body: JSON.stringify({ question: q, history, threadId, productSlug: opts.productSlug, state: opts.state }),
+          body: JSON.stringify({ question: q, history, threadId, productSlug: opts.productSlug, state: opts.state, quizAnswers: finishedQuiz() }),
           signal: abort.current.signal,
         });
         if (!res.ok || !res.body) {

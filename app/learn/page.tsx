@@ -1,3 +1,5 @@
+import { savedQuiz } from "@/lib/chat/quiz-context";
+import { db } from "@/lib/db";
 import type { Metadata } from "next";
 import { io } from "next/cache";
 import { Suspense } from "react";
@@ -26,7 +28,7 @@ async function ChatLoader({ searchParams, library }: { searchParams: PageProps<"
   const slug = typeof q.product === "string" ? q.product : null;
   const [session, product] = await Promise.all([auth(), slug ? getProduct(slug) : null]);
   const userId = session?.user?.id;
-  const thread = userId ? await latestThread(userId) : null;
+  const [thread, quiz] = userId ? await Promise.all([latestThread(userId), savedQuiz(db(), userId)]) : [null, null];
   return (
     <Chat
       key={thread?.id ?? "anon"}
@@ -35,6 +37,7 @@ async function ChatLoader({ searchParams, library }: { searchParams: PageProps<"
       signedIn={!!userId}
       product={product ? { slug: product.slug, name: product.name } : null}
       library={library}
+      hasSavedQuiz={!!quiz}
     />
   );
 }

@@ -56,6 +56,21 @@ test.describe("phase 4 Ask Novari at 390px", () => {
     await expect(options.getByRole("link").first()).toHaveAttribute("href", /^\/shop\//);
   });
 
+  test("sees a quiz finished in this tab and links its matches", async ({ page }) => {
+    const answers = {
+      state: "TX", age: "40_49", sex: "male", goals: ["sleep"], primaryGoal: "sleep", focus: [], activity: "3_4", sleepHours: "6_7",
+      stress: "high", forms: ["injection", "swallow", "under_tongue", "topical", "nasal"], labsRecent: "no", tried: ["none"],
+      priorities: ["results"], timeline: "month",
+    };
+    await page.addInitScript((a) => sessionStorage.setItem("novari_quiz_v2", JSON.stringify({ answers: a, step: 99, done: true })), answers);
+    await page.goto("/learn");
+    await page.getByRole("button", { name: "What did my quiz say?" }).click();
+    const answer = page.getByRole("article", { name: "Answer" });
+    await expect(answer).toContainText("The Wired Night Owl");
+    await expect(answer.getByRole("listitem").getByRole("link").first()).toHaveAttribute("href", /^\/shop\//);
+    await expect(page.getByRole("region", { name: "Options to discuss with a provider" }).getByRole("link").first()).toHaveAttribute("href", /^\/shop\//);
+  });
+
   test("anonymous visitors are rate limited", async ({ request }) => {
     const headers = { "x-forwarded-for": ip() };
     for (let i = 0; i < 10; i++) {
