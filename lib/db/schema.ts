@@ -1,5 +1,5 @@
 import {
-  boolean, integer, jsonb, pgEnum, pgTable, primaryKey, serial, text, timestamp, uniqueIndex,
+  boolean, customType, index, integer, jsonb, pgEnum, pgTable, primaryKey, serial, text, timestamp, uniqueIndex,
 } from "drizzle-orm/pg-core";
 
 // ---------- catalog (phase 2) ----------
@@ -163,3 +163,67 @@ export const quizResults = pgTable("quiz_results", {
   utm: jsonb("utm").$type<Record<string, string>>(),
   createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
 });
+
+// ---------- Ask Novari (phase 4) ----------
+
+/**
+ * pgvector column without a fixed dimension, so the embedding provider can change.
+ * Rows record which provider/model made them; retrieval only compares rows from the active one.
+ */
+export const vector = customType<{ data: number[]; driverData: string }>({
+  dataType: () => "vector",
+  toDriver: (v) => `[${v.join(",")}]`,
+  fromDriver: (v) => JSON.parse(v as string) as number[],
+});
+
+export const libraryDocs = pgTable("library_docs", {
+  id: serial("id").primaryKey(),
+  slug: text("slug").notNull().unique(),
+  title: text("title").notNull(),
+  summary: text("summary").notNull(),
+  contentHash: text("content_hash").notNull(),
+  updatedAt: timestamp("updated_at", { mode: "date" }).notNull().defaultNow(),
+});
+
+export const libraryChunks = pgTable(
+  "library_chunks",
+  {
+    id: serial("id").primaryKey(),
+    docId: integer("doc_id").notNull().references(() => libraryDocs.id, { onDelete: "cascade" }),
+    ordinal: integer("ordinal").notNull(),
+    heading: text("heading").notNull(),
+    content: text("content").notNull(),
+    embeddingModel: text("embedding_model").notNull(),
+    embedding: vector("embedding").notNull(),
+  },
+  (t) => [index("library_chunks_model_idx").on(t.embeddingModel)],
+);
+
+/** Fixed-window counters for anonymous chat. `key` is a salted hash of the client IP, never the IP. */
+export const chatRateLimits = pgTable("chat_rate_limits", {
+  key: text("key").primaryKey(),
+  windowStart: timestamp("window_start", { mode: "date" }).notNull(),
+  count: integer("count").notNull().default(0),
+});
+
+/** Chat history, kept only for signed-in members. */
+export const chatThreads = pgTable("chat_threads", {
+  id: text("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  title: text("title").notNull(),
+  createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+  updatedAt: timestamp("updated_at", { mode: "date" }).notNull().defaultNow(),
+});
+
+export const chatMessages = pgTable(
+  "chat_messages",
+  {
+    id: serial("id").primaryKey(),
+    threadId: text("thread_id").notNull().references(() => chatThreads.id, { onDelete: "cascade" }),
+    role: text("role", { enum: ["user", "assistant"] }).notNull(),
+    content: text("content").notNull(),
+    citations: jsonb("citations").$type<{ slug: string; title: string }[]>(),
+    createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+  },
+  (t) => [index("chat_messages_thread_idx").on(t.threadId)],
+);

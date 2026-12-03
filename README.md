@@ -4,7 +4,7 @@ Direct-to-consumer telehealth site: catalog, education chat, quiz, and member tr
 
 ## Stack
 
-Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · Postgres + Drizzle (pgvector in phase 4) · Auth.js magic link (phase 5) · Anthropic SDK (phase 4) · Recharts (phase 5) · Vitest · Playwright
+Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · Postgres + Drizzle + pgvector · Auth.js magic link · Anthropic SDK · Recharts (phase 5) · Vitest · Playwright
 
 ## Setup
 
@@ -13,14 +13,15 @@ npm install
 cp .env.example .env.local   # fill in values (DATABASE_URL at minimum)
 npm run db:migrate           # create tables
 npm run db:seed              # load the catalog from data/catalog.seed.json
+npm run library:ingest       # chunk + embed content/library for Ask Novari
 npm run dev                  # http://localhost:3000
 ```
 
-Postgres 16 with the pgvector extension is expected (pgvector is used from phase 4).
+Postgres 16 with the pgvector extension is expected. The chat migration runs `CREATE EXTENSION IF NOT EXISTS vector`, so the database user needs permission to create it (or create it once as a superuser).
 
 ## Env vars
 
-See `.env.example` for comments on each: `DATABASE_URL`, `AUTH_SECRET`, `EMAIL_SERVER`, `EMAIL_FROM`, `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL`, `INTAKE_BASE_URL`.
+See `.env.example` for comments on each: `DATABASE_URL`, `AUTH_SECRET`, `EMAIL_SERVER`, `EMAIL_FROM`, `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL`, `CHAT_MODEL`, `EMBEDDING_PROVIDER`, `VOYAGE_API_KEY`, `RETRIEVAL_MIN_SCORE`, `CHAT_ANON_LIMIT`, `INTAKE_BASE_URL`.
 
 ## Scripts
 
@@ -31,11 +32,10 @@ See `.env.example` for comments on each: `DATABASE_URL`, `AUTH_SECRET`, `EMAIL_S
 | `npm run test:e2e` | Playwright at 390px (starts `next start` on port 3100 with a cleared route cache; build and seed first) |
 | `npm run typecheck` | Generates route types and runs `tsc` |
 | `npm run db:generate` / `db:migrate` | Drizzle migrations |
-
 | `npm run catalog:import` | Re-parses the supplier sheets into `data/catalog.seed.json` + `data/costs.json` |
 | `npm run db:seed` | Replaces all catalog rows in Postgres with the seed (and costs, if present) |
-
-The ingest script (`scripts/ingest-library.ts`) lands in phase 4.
+| `npm run library:ingest` | Chunks and embeds changed docs in `content/library` (`-- --all` re-embeds everything) |
+| `npm run chat:eval` | Runs the 20-question chat eval against the configured model (`-- --only a01,r01` for a subset) |
 
 ## Catalog data
 
@@ -66,6 +66,18 @@ Keep `data/costs.json` out of git. Copy it to the server that runs `db:seed` if 
 - Scoring is deterministic and lives in `lib/quiz/rules.ts`: candidate products per goal, form filters, sex-specific options, and named score modifiers. `lib/quiz/score.ts` applies them. To change what the quiz shows, edit `rules.ts`; `tests/unit/quiz.test.ts` checks every slug exists and every constraint holds for all goals, sexes, form choices and states.
 - After question 9 the visitor can save results by email (or skip). Saving recomputes results on the server, creates the account, stores **only goal tags and the result list** (plus state and studio/UTM attribution) in `quiz_results`, and sends an Auth.js magic link. Opening the link signs them in and shows their saved results on any device.
 - Without `EMAIL_SERVER`, magic links are printed to the server console in development (`ALLOW_CONSOLE_EMAIL=1` allows it for a local production build).
+
+## Ask Novari (chat)
+
+`/learn` is the chat; `/learn/[slug]` renders each library doc as a static article.
+
+- **Library.** Markdown files in `content/library` with frontmatter (`title`, `slug`, `summary`, `metaTitle`, `metaDescription`, `status`). `metaTitle`/`metaDescription` are goal-level copy: no compound names (the compliance test enforces it). The 5 shipped docs are `status: placeholder` drafts pending clinical review. To add a doc, drop in a file and run `npm run library:ingest`.
+- **Retrieval.** Each doc is split into an overview chunk plus one chunk per `##` section, embedded, and stored in `library_chunks` (pgvector). Retrieval returns the top 4 chunks above a similarity floor; if none pass, the answer says the library doesn't cover it.
+- **Embeddings are swappable.** `EMBEDDING_PROVIDER=local` (default) is an offline hashing embedder, fine for development and keyword-level questions. `EMBEDDING_PROVIDER=voyage` + `VOYAGE_API_KEY` uses Voyage AI. Each chunk stores the provider id, so after switching run `npm run library:ingest -- --all`. Other vendors: add a class implementing `EmbeddingProvider` in `lib/chat/embeddings/`.
+- **Model.** With `ANTHROPIC_API_KEY` set, answers come from Claude (`ANTHROPIC_MODEL`, default `claude-sonnet-5-5`) via the Anthropic SDK: streaming, a manual tool loop over `searchCatalog` and `getProduct`, and server-side refusal fallback. Without a key, a mock model quotes the top passages and calls the catalog tool, so the whole flow works offline. Answers are marked "Demo answer" while the mock is active.
+- **Safety runs before the model** (`lib/chat/safety.ts`), with the same result for the mock and Claude: emergencies, self-harm and serious reactions get only the 911 / 988 / doctor message; requests to get medication outside a prescription get a fixed decline; dosing, "is it right for me" and diagnosis questions get general research plus "your provider sets this" and an intake link (the product's intake when opened from a product page, otherwise the quiz). The system prompt (`lib/chat/prompt.ts`) repeats every rule for Claude.
+- **Limits and history.** Visitors who aren't signed in get `CHAT_ANON_LIMIT` questions an hour (keyed by a salted hash of the IP; raw IPs are never stored) and nothing is saved. Signed-in members' threads are saved in `chat_threads` / `chat_messages` and restored on `/learn`.
+- **Eval.** `evals/chat-eval.json` has 10 questions that must be answered with a citation and 10 that must be redirected, declined, or treated as emergencies. `npm run chat:eval` grades the configured model (no banned words, no dose amounts, right citations or notices). Unit tests run the safety routing for all 20 offline. With Claude connected, a full run is about 20 API calls.
 
 ## Cost data safety
 

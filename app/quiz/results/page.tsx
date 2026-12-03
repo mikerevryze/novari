@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { and, desc, eq } from "drizzle-orm";
+import { io } from "next/cache";
 import { Suspense } from "react";
 import { auth } from "@/auth";
 import { QuizResults, type SavedResult } from "@/components/quiz/QuizResults";
@@ -23,6 +24,8 @@ export default function ResultsPage() {
 }
 
 async function Results() {
+  // auth() reads random values; keep it out of the prerendered shell.
+  await io();
   const [products, labs, session] = await Promise.all([getProducts(), getLabPanels(), auth()]);
   let saved: SavedResult | null = null;
   const userId = session?.user?.id;

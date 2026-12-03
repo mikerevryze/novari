@@ -13,9 +13,12 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "catalog:import": "tsx scripts/import-catalog.ts",
-    "db:seed": "tsx --env-file=.env.local scripts/seed.ts"
+    "db:seed": "tsx --env-file=.env.local scripts/seed.ts",
+    "library:ingest": "tsx --env-file=.env.local scripts/ingest-library.ts",
+    "chat:eval": "tsx --env-file=.env.local scripts/run-chat-eval.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
     "@auth/drizzle-adapter": "^1.11.3",
     "drizzle-orm": "^0.45.4",
     "next": "16.5.0",

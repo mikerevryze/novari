@@ -1,32 +1,16 @@
 import "server-only";
-import { asc, eq, inArray } from "drizzle-orm";
+import { asc, eq } from "drizzle-orm";
 import { cacheLife, cacheTag } from "next/cache";
 import { db } from "@/lib/db";
-import { categories, labPanels, productRequiredLabs, products, variants } from "@/lib/db/schema";
+import { categories, labPanels, productRequiredLabs, products } from "@/lib/db/schema";
 import type { GoalTag } from "./types";
 import type { PublicCategory, PublicLabPanel, PublicProduct } from "./public";
+import { queryProducts } from "./query";
 
 /*
  * Every query here selects public columns explicitly. Never use `select()` without a column list
  * on variants or lab_panels: that would pull wholesale cost columns into page data.
  */
-
-const productCols = {
-  id: products.id,
-  slug: products.slug,
-  name: products.name,
-  summary: products.summary,
-  form: products.form,
-  supplyNote: products.supplyNote,
-  restrictedStates: products.restrictedStates,
-  controlled: products.controlled,
-  status: products.status,
-  goalTags: products.goalTags,
-  intakeSku: products.intakeSku,
-  categorySlug: categories.slug,
-  categoryName: categories.name,
-};
-
 export async function getCategories(): Promise<PublicCategory[]> {
   "use cache";
   cacheTag("catalog");
@@ -42,36 +26,7 @@ export async function getProducts(): Promise<PublicProduct[]> {
   "use cache";
   cacheTag("catalog");
   cacheLife("hours");
-  const d = db();
-  const rows = await d
-    .select(productCols)
-    .from(products)
-    .innerJoin(categories, eq(products.categoryId, categories.id))
-    .orderBy(asc(categories.sortOrder), asc(products.sortOrder));
-  const ids = rows.map((r) => r.id);
-  if (!ids.length) return [];
-  const vs = await d
-    .select({ productId: variants.productId, slug: variants.slug, label: variants.label, price: variants.price })
-    .from(variants)
-    .where(inArray(variants.productId, ids))
-    .orderBy(asc(variants.sortOrder));
-  const labs = await d
-    .select({
-      productId: productRequiredLabs.productId,
-      slug: labPanels.slug,
-      name: labPanels.name,
-      requirementNote: labPanels.requirementNote,
-    })
-    .from(productRequiredLabs)
-    .innerJoin(labPanels, eq(productRequiredLabs.labPanelId, labPanels.id))
-    .orderBy(asc(labPanels.sortOrder));
-
-  return rows.map(({ id, ...r }) => ({
-    ...r,
-    goalTags: r.goalTags as GoalTag[],
-    variants: vs.filter((v) => v.productId === id).map(({ productId: _p, ...v }) => v),
-    requiredLabs: labs.filter((l) => l.productId === id).map(({ productId: _p, ...l }) => l),
-  }));
+  return queryProducts(db());
 }
 
 export async function getProduct(slug: string): Promise<PublicProduct | null> {

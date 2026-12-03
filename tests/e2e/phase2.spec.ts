@@ -72,7 +72,9 @@ test.describe("phase 2 catalog at 390px", () => {
     await expect(page.getByText("Show 37 more kits")).toBeVisible();
     await noHorizontalScroll(page);
     await page.getByRole("link", { name: /GLP-1 Panel/ }).click();
-    await expect(page.getByText(/not intended to diagnose/)).toBeVisible();
+    await expect(page).toHaveURL(/\/labs\/glp-1-panel$/);
+    // The previous page can stay mounted (hidden) after client navigation, so scope to the article.
+    await expect(page.getByRole("article").getByText(/not intended to diagnose/)).toBeVisible();
     expect((await page.title()).toLowerCase()).not.toContain("glp-1");
     await noHorizontalScroll(page);
   });

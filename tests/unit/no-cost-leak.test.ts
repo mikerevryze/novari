@@ -25,6 +25,8 @@ describe("supplier cost never reaches the client", () => {
       ...walk(path.join(root, "app"), [".ts", ".tsx"]),
       ...walk(path.join(root, "components"), [".ts", ".tsx"]),
       path.join(root, "lib/catalog/repo.ts"),
+      path.join(root, "lib/catalog/query.ts"),
+      ...walk(path.join(root, "lib/chat"), [".ts", ".tsx"]),
       path.join(root, "lib/catalog/public.ts"),
     ].filter((f) => !f.endsWith("public.ts"));
     expect(hits(files, FORBIDDEN_PUBLIC_KEYS)).toEqual([]);

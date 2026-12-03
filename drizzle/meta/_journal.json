@@ -15,6 +15,13 @@
       "when": 1796303542565,
       "tag": "0001_auth_quiz",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796304567524,
+      "tag": "0002_chat",
+      "breakpoints": true
     }
   ]
 }
