@@ -19,6 +19,10 @@ npm run dev                  # http://localhost:3000
 
 Postgres 16 with the pgvector extension is expected. The chat migration runs `CREATE EXTENSION IF NOT EXISTS vector`, so the database user needs permission to create it (or create it once as a superuser).
 
+## Deploying
+
+See `docs/deploy-vercel.md`. In short: add a Postgres database in Vercel, set `AUTH_SECRET` (and `DEMO_MODE=1`, `ALLOW_CONSOLE_EMAIL=1` for the mock-up), and redeploy. `npm run vercel-build` migrates, seeds an empty database and builds.
+
 ## Env vars
 
 See `.env.example` for comments on each: `DATABASE_URL`, `AUTH_SECRET`, `EMAIL_SERVER`, `EMAIL_FROM`, `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL`, `CHAT_MODEL`, `EMBEDDING_PROVIDER`, `VOYAGE_API_KEY`, `RETRIEVAL_MIN_SCORE`, `CHAT_ANON_LIMIT`, `INTAKE_BASE_URL`.

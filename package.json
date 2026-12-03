@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "vercel-build": "npm run db:deploy && next build",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
@@ -12,6 +13,7 @@
     "test:e2e": "playwright test",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
+    "db:deploy": "node scripts/check-deploy-env.mjs && drizzle-kit migrate && tsx scripts/seed.ts --if-empty && tsx scripts/ingest-library.ts",
     "catalog:import": "tsx scripts/import-catalog.ts",
     "db:seed": "tsx --env-file=.env.local scripts/seed.ts",
     "library:ingest": "tsx --env-file=.env.local scripts/ingest-library.ts",

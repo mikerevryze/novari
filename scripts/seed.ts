@@ -3,6 +3,8 @@
  * Replaces all catalog rows each run, so the JSON files are the source of truth.
  *
  *   npm run db:seed
+ *   tsx scripts/seed.ts --if-empty   (deploys: only seeds a fresh database, so member
+ *                                     protocol items keep their product links)
  */
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
@@ -21,6 +23,15 @@ async function main() {
 
   const client = postgres(url, { max: 1 });
   const db = drizzle(client, { schema: s });
+
+  if (process.argv.includes("--if-empty")) {
+    const [existing] = await db.select({ id: s.products.id }).from(s.products).limit(1);
+    if (existing) {
+      console.log("Catalog already seeded; skipping (run npm run db:seed to replace it).");
+      await client.end();
+      return;
+    }
+  }
 
   await db.transaction(async (tx) => {
     await tx.delete(s.productRequiredLabs);
