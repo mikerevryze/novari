@@ -4,11 +4,14 @@ import { eq } from "drizzle-orm";
 import { cookies } from "next/headers";
 import { signIn } from "@/auth";
 import { getProducts } from "@/lib/catalog/repo";
+import { and, ne } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { quizResults, users } from "@/lib/db/schema";
 import { parseUtmCookie, sanitizeStudioCode } from "@/lib/intake";
 import { toQuizProduct } from "@/lib/quiz/products";
 import { saveQuizSchema } from "@/lib/quiz/schema";
+import { SMS_CONSENT_VERSION } from "@/lib/sms/copy";
+import { normalizePhone } from "@/lib/sms/parse";
 import { scoreQuiz } from "@/lib/quiz/score";
 import { novariType } from "@/lib/quiz/type";
 import { STUDIO_COOKIE, UTM_COOKIE } from "@/lib/states";
@@ -22,10 +25,14 @@ export type SaveQuizState = { ok: true; email: string } | { ok: false; error: st
 export async function saveQuizResults(input: unknown): Promise<SaveQuizState> {
   const parsed = saveQuizSchema.safeParse(input);
   if (!parsed.success) {
-    const emailIssue = parsed.error.issues.some((i) => i.path[0] === "email");
-    return { ok: false, error: emailIssue ? "Enter a valid email address." : "Something went wrong. Please retake the quiz." };
+    const field = parsed.error.issues[0]?.path[0];
+    if (field === "email") return { ok: false, error: "Enter a valid email address." };
+    if (field === "phone") return { ok: false, error: "Enter a 10-digit US mobile number." };
+    return { ok: false, error: "Something went wrong. Please retake the quiz." };
   }
   const { answers, email, marketingOptIn } = parsed.data;
+  const phone = normalizePhone(parsed.data.phone);
+  if (!phone) return { ok: false, error: "Enter a 10-digit US mobile number." };
 
   // Never trust results from the browser: recompute from the answers.
   const outcome = scoreQuiz(answers, (await getProducts()).map(toQuizProduct));
@@ -35,15 +42,23 @@ export async function saveQuizResults(input: unknown): Promise<SaveQuizState> {
   const utm = parseUtmCookie(jar.get(UTM_COOKIE)?.value);
 
   const d = db();
-  const [existing] = await d.select({ id: users.id }).from(users).where(eq(users.email, email));
+  const [existing] = await d.select({ id: users.id, phone: users.phone }).from(users).where(eq(users.email, email));
+  // A number can belong to one account only.
+  const [other] = await d
+    .select({ id: users.id })
+    .from(users)
+    .where(existing ? and(eq(users.phone, phone), ne(users.id, existing.id)) : eq(users.phone, phone));
+  if (other) return { ok: false, error: "That number is already on another account. Use a different number." };
+  // Consent is recorded when a number is added or changed: the consent text sits next to the field.
+  const consent = existing?.phone === phone ? {} : { smsConsentAt: new Date(), smsConsentVersion: SMS_CONSENT_VERSION };
   let userId = existing?.id;
   if (userId) {
     await d
       .update(users)
-      .set({ state: answers.state, ...(marketingOptIn ? { marketingOptIn: true } : {}) })
+      .set({ state: answers.state, phone, ...consent, ...(marketingOptIn ? { marketingOptIn: true } : {}) })
       .where(eq(users.id, userId));
   } else {
-    const [created] = await d.insert(users).values({ email, state: answers.state, marketingOptIn }).returning({ id: users.id });
+    const [created] = await d.insert(users).values({ email, phone, ...consent, state: answers.state, marketingOptIn }).returning({ id: users.id });
     userId = created.id;
   }
 

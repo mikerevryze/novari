@@ -101,18 +101,25 @@ test.describe("phase 3 quiz at 390px", () => {
     await expect(page.getByRole("figure")).toHaveCount(0);
   });
 
-  test("saving by email stores goals, results and the type only, then sends a magic link", async ({ page }) => {
+  test("saving by email stores contact info, goals, results and the type only, then sends a magic link", async ({ page }) => {
     const email = `e2e+${Date.now()}@example.com`;
     await answerAll(page);
+    const digits = String(Date.now()).slice(-7);
     await page.getByLabel("Email").fill(email);
+    await page.getByLabel("Mobile number").fill(`(512) ${digits.slice(0, 3)}-${digits.slice(3)}`);
+    await expect(page.getByText(/Reply STOP to opt out/)).toBeVisible();
     await page.getByRole("button", { name: "Email my results" }).click();
     await expect(page).toHaveURL(/\/quiz\/results\?sent=1/);
     await expect(page.getByRole("status").filter({ hasText: "Check your inbox" })).toContainText(`Check your inbox at ${email}`);
 
     const sql = postgres(DB, { max: 1 });
     try {
-      const [user] = await sql`select id, state, marketing_opt_in from "user" where email = ${email}`;
+      const [user] = await sql`select id, state, marketing_opt_in, phone, sms_enabled, sms_consent_at, sms_consent_version from "user" where email = ${email}`;
       expect(user.state).toBe("TX");
+      expect(user.phone).toBe(`+1512${digits}`);
+      expect(user.sms_consent_at).not.toBeNull();
+      expect(user.sms_consent_version).toBeTruthy();
+      expect(user.sms_enabled).toBe(false);
       expect(user.marketing_opt_in).toBe(false);
       const rows = await sql`select * from quiz_results where user_id = ${user.id}`;
       expect(rows).toHaveLength(1);
@@ -129,10 +136,15 @@ test.describe("phase 3 quiz at 390px", () => {
     }
   });
 
-  test("bad email shows an inline error", async ({ page }) => {
+  test("bad email or phone shows an inline error", async ({ page }) => {
     await answerAll(page);
     await page.getByLabel("Email").fill("not-an-email");
+    await page.getByLabel("Mobile number").fill("5125550123");
     await page.getByRole("button", { name: "Email my results" }).click();
     await expect(page.getByText("Enter a valid email address.")).toBeVisible();
+    await page.getByLabel("Email").fill("ok@example.com");
+    await page.getByLabel("Mobile number").fill("12345");
+    await page.getByRole("button", { name: "Email my results" }).click();
+    await expect(page.getByText("Enter a 10-digit US mobile number.")).toBeVisible();
   });
 });

@@ -32,5 +32,6 @@ export const quizAnswersSchema = z
 export const saveQuizSchema = z.object({
   answers: quizAnswersSchema,
   email: z.string().trim().toLowerCase().email().max(254),
+  phone: z.string().trim().min(1).max(30),
   marketingOptIn: z.boolean(),
 });

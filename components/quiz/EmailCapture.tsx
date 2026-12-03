@@ -5,6 +5,7 @@ import { useId, useState, useTransition } from "react";
 import { saveQuizResults } from "@/app/quiz/actions";
 import { buttonClass } from "@/components/Button";
 import type { QuizAnswers } from "@/lib/quiz/questions";
+import { SMS_CONSENT_TEXT } from "@/lib/sms/copy";
 
 type Props = {
   answers: QuizAnswers;
@@ -16,17 +17,20 @@ type Props = {
 
 export function EmailCapture({ answers, onSaved, onSkip, compact = false }: Props) {
   const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
   const [optIn, setOptIn] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
   const emailId = useId();
+  const phoneId = useId();
+  const consentId = useId();
   const errId = useId();
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
     start(async () => {
-      const res = await saveQuizResults({ answers, email, marketingOptIn: optIn });
+      const res = await saveQuizResults({ answers, email, phone, marketingOptIn: optIn });
       if (res.ok) onSaved(res.email);
       else setError(res.error);
     });
@@ -51,6 +55,26 @@ export function EmailCapture({ answers, onSaved, onSkip, compact = false }: Prop
           placeholder="you@example.com"
           className="mt-2 block min-h-tap w-full rounded-button border border-line bg-paper px-4 text-lg"
         />
+      </div>
+
+      <div>
+        <label htmlFor={phoneId} className={compact ? "font-medium" : "label text-slate"}>
+          Mobile number
+        </label>
+        <input
+          id={phoneId}
+          type="tel"
+          inputMode="tel"
+          autoComplete="tel-national"
+          required
+          value={phone}
+          onChange={(e) => setPhone(e.target.value)}
+          aria-invalid={!!error}
+          aria-describedby={`${consentId}${error ? ` ${errId}` : ""}`}
+          placeholder="(555) 555-0123"
+          className="mt-2 block min-h-tap w-full rounded-button border border-line bg-paper px-4 text-lg"
+        />
+        <p id={consentId} className="mt-2 text-xs text-slate">{SMS_CONSENT_TEXT}</p>
         {error && (
           <p id={errId} role="alert" className="mt-2 text-flare">
             {error}
@@ -68,7 +92,7 @@ export function EmailCapture({ answers, onSaved, onSkip, compact = false }: Prop
       </button>
 
       <p className="text-sm text-slate">
-        No password. We save your goals, type, matches and plan preferences (timing and what matters to you), not your other answers. By continuing you agree to our{" "}
+        No password. We save your email, number, goals, type, matches and plan preferences (timing and what matters to you), not your other answers. By continuing you agree to our{" "}
         <Link href="/legal/terms" className="underline">Terms</Link> and{" "}
         <Link href="/legal/privacy" className="underline">Privacy policy</Link>.
       </p>
