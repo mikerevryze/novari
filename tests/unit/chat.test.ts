@@ -132,7 +132,7 @@ describe("chat pipeline", () => {
   it("answers with citations to the library passages it used", async () => {
     const t = await ask("What are peptides?");
     expect(t.text).toMatch(/\[1\]/);
-    expect(t.citations).toEqual([{ slug: "peptides-101", title: "peptides-101", href: "/learn/peptides-101" }]);
+    expect(t.citations).toEqual([{ slug: "peptides-101", title: "peptides-101", href: "/learn/peptides-101", markers: [1] }]);
   });
 
   it("says so when nothing in the library is relevant", async () => {
@@ -175,6 +175,7 @@ describe("chat pipeline", () => {
   it("citedSources ignores passages the answer did not cite", () => {
     const ps = [passage("a", "x"), passage("b", "y"), passage("a", "z")];
     expect(citedSources("See [3] and [1].", ps).map((c) => c.slug)).toEqual(["a"]);
+    expect(citedSources("[1] [2] [3]", [{ ...ps[0] }, { ...ps[0] }, { ...ps[1] }]).map((c) => c.markers)).toEqual([[1, 2], [3]]);
     expect(citedSources("No markers.", ps)).toEqual([]);
   });
 });

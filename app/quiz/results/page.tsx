@@ -31,7 +31,7 @@ async function Results() {
   const userId = session?.user?.id;
   if (userId) {
     const [row] = await db()
-      .select({ goalTags: quizResults.goalTags, results: quizResults.results, baselineLab: quizResults.baselineLab, state: quizResults.state })
+      .select({ goalTags: quizResults.goalTags, results: quizResults.results, baselineLab: quizResults.baselineLab, state: quizResults.state, profile: quizResults.profile })
       .from(quizResults)
       .where(and(eq(quizResults.userId, userId)))
       .orderBy(desc(quizResults.createdAt))

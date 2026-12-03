@@ -35,7 +35,7 @@ export async function threadTurns(threadId: string): Promise<StoredMessage[]> {
 export async function saveTurn(threadId: string, role: "user" | "assistant", content: string, citations: Citation[] = []) {
   await db()
     .insert(chatMessages)
-    .values({ threadId, role, content, citations: citations.map(({ slug, title }) => ({ slug, title })) });
+    .values({ threadId, role, content, citations: citations.map(({ slug, title, markers }) => ({ slug, title, markers })) });
   await db().update(chatThreads).set({ updatedAt: new Date() }).where(eq(chatThreads.id, threadId));
 }
 

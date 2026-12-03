@@ -68,7 +68,7 @@ export function EmailCapture({ answers, onSaved, onSkip, compact = false }: Prop
       </button>
 
       <p className="text-sm text-slate">
-        No password. We save your goals and your results, not your answers. By continuing you agree to our{" "}
+        No password. We save your goals, type, matches and plan preferences (timing and what matters to you), not your other answers. By continuing you agree to our{" "}
         <Link href="/legal/terms" className="underline">Terms</Link> and{" "}
         <Link href="/legal/privacy" className="underline">Privacy policy</Link>.
       </p>

@@ -36,6 +36,13 @@
       "when": 1796308486144,
       "tag": "0004_demo_texts",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796311830253,
+      "tag": "0005_quiz_profile",
+      "breakpoints": true
     }
   ]
 }

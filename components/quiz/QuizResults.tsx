@@ -5,15 +5,18 @@ import { useSearchParams } from "next/navigation";
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { buttonClass } from "@/components/Button";
 import { DISCLAIMERS } from "@/lib/compliance";
-import { FORM_PREFS, goalLabel } from "@/lib/quiz/questions";
+import { FORMS, goalLabel } from "@/lib/quiz/questions";
 import { scoreQuiz, type QuizProduct } from "@/lib/quiz/score";
 import { isComplete, loadQuizRaw, storeQuiz, type StoredQuiz } from "@/lib/quiz/storage";
 import { formatPrice, stateName } from "@/lib/states";
+import { novariType, typeFromSlug } from "@/lib/quiz/type";
 import { EmailCapture } from "./EmailCapture";
+import { ShareType } from "./ShareType";
+import { TypeCard } from "./TypeCard";
 
 export type ResultsProduct = QuizProduct & { fromPrice: number | null };
 export type ResultsLab = { slug: string; name: string; price: number | null };
-export type SavedResult = { goalTags: string[]; results: { slug: string; reason: string }[]; baselineLab: string | null; state: string | null };
+export type SavedResult = { goalTags: string[]; results: { slug: string; reason: string }[]; baselineLab: string | null; state: string | null; profile?: { type: string } | null };
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const noop = () => () => {};
@@ -56,11 +59,26 @@ export function QuizResults({ products, labs, saved, signedIn }: { products: Res
   const lab = view.baselineLab ? labs.find((l) => l.slug === view.baselineLab) : null;
   const sentTo = savedEmail ?? stored?.savedEmail ?? null;
   const isSaved = !!sentTo || params.get("sent") === "1" || params.get("saved") === "1" || (signedIn && !!saved && !outcome);
-  const formNote = answers && answers.formPref !== "any" ? ` · ${FORM_PREFS.find((f) => f.id === answers.formPref)?.label.toLowerCase()}` : "";
+  const formNote =
+    answers && answers.forms.length < FORMS.length
+      ? ` · ${answers.forms.map((f) => FORMS.find((x) => x.id === f)?.label.toLowerCase()).join(", ")}`
+      : "";
+  const type = answers ? novariType(answers) : saved?.profile ? typeFromSlug(saved.profile.type) : null;
 
   return (
     <section className="mx-auto max-w-3xl px-4 py-10">
-      <p className="label text-slate">Your results</p>
+      {type && (
+        <div className="mb-10 grid items-start gap-6 md:grid-cols-[1fr_1fr]">
+          <TypeCard type={type} className="animate-rise" />
+          <div className="animate-rise space-y-3" style={{ animationDelay: "120ms" }}>
+            <p className="label text-slate">Your Novari type</p>
+            <h2 className="text-2xl">Send it to your friends.</h2>
+            <p className="text-slate">See who else is a {type.title.replace(/^The /, "")}. They take the quiz, you compare.</p>
+            <ShareType type={type} />
+          </div>
+        </div>
+      )}
+      <p className="label text-slate">Your matches</p>
       <h1 className="mt-2 text-3xl md:text-4xl">Worth discussing with a provider</h1>
       <p className="mt-3 text-slate">
         Based on your goals: {view.goalTags.map(goalLabel).join(" + ")}

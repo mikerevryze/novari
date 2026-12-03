@@ -45,3 +45,4 @@ next-env.d.ts
 /data/raw/
 /data/costs.json
 /data/*.xlsx
+/test-results/

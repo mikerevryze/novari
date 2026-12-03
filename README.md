@@ -68,14 +68,15 @@ Keep `data/costs.json` out of git. Copy it to the server that runs `db:seed` if 
 
 ## Quiz
 
-- 9 questions, one per screen (`lib/quiz/questions.ts`). Single-choice answers advance on tap. Answers stay in the tab's sessionStorage until the end, so a refresh keeps progress.
+- 13 to 14 quick screens (`lib/quiz/questions.ts`): state, age, sex, up to 3 goals, which goal matters most (only with 2+ goals), what gets in the way, training, sleep, stress, forms they're open to, recent labs, what they've tried, what matters in a plan, and timing. Multi-select screens have a Continue button; single-choice answers advance on tap. Answers stay in the tab's sessionStorage until the end, so a refresh keeps progress. No medical history, conditions or medications.
+- **Novari type** (`lib/quiz/type.ts`): an adjective from lifestyle answers plus a noun from the top goal ("The Wired Night Owl"), shown on a card after a short reveal. People can send it to friends (share sheet, text, or copied link) to `/quiz/type/[slug]`, which shows only the type and an invite to take the quiz, never answers or products. Each type page has its own social image.
 - Scoring is deterministic and lives in `lib/quiz/rules.ts`: candidate products per goal, form filters, sex-specific options, and named score modifiers. `lib/quiz/score.ts` applies them. To change what the quiz shows, edit `rules.ts`; `tests/unit/quiz.test.ts` checks every slug exists and every constraint holds for all goals, sexes, form choices and states.
-- After question 9 the visitor can save results by email (or skip). Saving recomputes results on the server, creates the account, stores **only goal tags and the result list** (plus state and studio/UTM attribution) in `quiz_results`, and sends an Auth.js magic link. Opening the link signs them in and shows their saved results on any device.
+- After the last question the visitor can save results by email (or skip). Saving recomputes results on the server, creates the account, stores **only goal tags, the result list, the type, timing and plan priorities** (plus state and studio/UTM attribution) in `quiz_results`, and sends an Auth.js magic link. Opening the link signs them in and shows their saved results on any device.
 - Without `EMAIL_SERVER`, magic links are printed to the server console in development (`ALLOW_CONSOLE_EMAIL=1` allows it for a local production build).
 
 ## Ask Novari (chat)
 
-`/learn` is the chat; `/learn/[slug]` renders each library doc as a static article.
+`/learn` is the chat, laid out like familiar AI chat apps: a centered composer with starter questions, then a single column with answers as plain text, numbered citation pills, product option cards, Stop while streaming, and Copy. `/learn/[slug]` renders each library doc as a static article.
 
 - **Library.** Markdown files in `content/library` with frontmatter (`title`, `slug`, `summary`, `metaTitle`, `metaDescription`, `status`). `metaTitle`/`metaDescription` are goal-level copy: no compound names (the compliance test enforces it). The 5 shipped docs are `status: placeholder` drafts pending clinical review. To add a doc, drop in a file and run `npm run library:ingest`.
 - **Retrieval.** Each doc is split into an overview chunk plus one chunk per `##` section, embedded, and stored in `library_chunks` (pgvector). Retrieval returns the top 4 chunks above a similarity floor; if none pass, the answer says the library doesn't cover it.

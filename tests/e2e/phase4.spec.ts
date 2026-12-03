@@ -18,7 +18,7 @@ test.describe("phase 4 Ask Novari at 390px", () => {
     await page.getByRole("button", { name: "How does Novari work?" }).click();
     const answer = page.getByRole("article", { name: "Answer" });
     await expect(answer.getByRole("link", { name: "How Novari works" })).toHaveAttribute("href", "/learn/how-novari-works");
-    await expect(answer).toContainText("[1]");
+    await expect(answer.getByRole("link", { name: "1", exact: true }).first()).toHaveAttribute("href", "/learn/how-novari-works");
     // Disclaimer stays visible under the input after answering.
     await expect(page.getByText("Educational only. Not medical advice.")).toBeVisible();
   });

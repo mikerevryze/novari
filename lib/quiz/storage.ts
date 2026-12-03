@@ -3,7 +3,7 @@
 import type { QuizAnswers } from "./questions";
 
 /** Quiz answers live in this tab's sessionStorage until the end. Nothing is sent until the visitor saves. */
-const KEY = "novari_quiz_v1";
+const KEY = "novari_quiz_v2";
 
 export type StoredQuiz = { answers: Partial<QuizAnswers>; step: number; done?: boolean; savedEmail?: string };
 
@@ -40,5 +40,8 @@ export function clearQuiz() {
 }
 
 export function isComplete(a: Partial<QuizAnswers>): a is QuizAnswers {
-  return !!(a.state && a.age && a.sex && a.goal && a.secondaryGoal && a.activity && a.formPref && a.labsRecent && a.tried?.length);
+  return !!(
+    a.state && a.age && a.sex && a.goals?.length && a.primaryGoal && a.focus && a.activity && a.sleepHours && a.stress &&
+    a.forms?.length && a.labsRecent && a.tried?.length && a.priorities?.length && a.timeline
+  );
 }

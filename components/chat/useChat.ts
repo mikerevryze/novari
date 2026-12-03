@@ -77,7 +77,10 @@ export function useChat(opts: { initial: InitialMessage[]; threadId: string | nu
         }
         patch(reply.id, (m) => ({ ...m, streaming: false }));
       } catch (err) {
-        if ((err as Error).name === "AbortError") return;
+        if ((err as Error).name === "AbortError") {
+          patch(reply.id, (m) => ({ ...m, streaming: false }));
+          return;
+        }
         setError((err as Error).message);
         setMessages((ms) => ms.filter((m) => m.id !== reply.id || m.content));
         patch(reply.id, (m) => ({ ...m, streaming: false }));
@@ -96,5 +99,8 @@ export function useChat(opts: { initial: InitialMessage[]; threadId: string | nu
     setBusy(false);
   }, []);
 
-  return { messages, busy, error, ask, reset };
+  /** Stops the answer that's streaming and keeps what arrived so far. */
+  const stop = useCallback(() => abort.current?.abort(), []);
+
+  return { messages, busy, error, ask, reset, stop };
 }

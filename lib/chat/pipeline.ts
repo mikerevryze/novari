@@ -10,7 +10,7 @@ import type { Passage } from "./retrieve";
 import { classifyQuestion, SAFETY_COPY, type SafetyRoute } from "./safety";
 import { catalogTools, type ProductCardData } from "./tools";
 
-export type Citation = { slug: string; title: string; href: string };
+export type Citation = { slug: string; title: string; href: string; /** The [n] markers in the answer that point to this source. */ markers?: number[] };
 export type Notice = {
   kind: "emergency" | "provider";
   text: string;
@@ -46,7 +46,10 @@ export function citedSources(text: string, passages: Passage[]): Citation[] {
   const used = new Set([...text.matchAll(/\[(\d+)\]/g)].map((m) => Number(m[1]) - 1));
   const out: Citation[] = [];
   passages.forEach((p, i) => {
-    if (used.has(i) && !out.some((c) => c.slug === p.slug)) out.push({ slug: p.slug, title: p.title, href: articleHref(p.slug) });
+    if (!used.has(i)) return;
+    const seen = out.find((c) => c.slug === p.slug);
+    if (seen) seen.markers!.push(i + 1);
+    else out.push({ slug: p.slug, title: p.title, href: articleHref(p.slug), markers: [i + 1] });
   });
   return out;
 }

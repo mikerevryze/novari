@@ -20,11 +20,14 @@ export class MockChatModel implements ChatModel {
   async *respond(req: ModelRequest): AsyncIterable<ModelEvent> {
     const parts: string[] = [];
     if (req.passages.length) {
-      parts.push("Here's what the Novari library says.");
-      req.passages.slice(0, 2).forEach((p, i) => {
+      parts.push("Good question. Here's the short version from the Novari library:");
+      const points = req.passages.slice(0, 3).flatMap((p, i) => {
         const body = sentences(p.content).slice(0, 2).join(" ");
-        if (body) parts.push(`${body} [${i + 1}]`);
+        if (!body) return [];
+        const label = p.heading && p.heading !== "Overview" ? `**${p.heading}.** ` : "";
+        return [`- ${label}${body} [${i + 1}]`];
       });
+      parts.push(points.join("\n"));
     } else {
       parts.push("The Novari library doesn't cover that yet, so I can't answer it reliably.");
     }
@@ -39,7 +42,7 @@ export class MockChatModel implements ChatModel {
       }
     }
 
-    parts.push("(Demo answer: the AI model is not connected yet.)");
+    parts.push("_Preview answer: the AI isn't connected yet, so this quotes the library directly._");
     for (const word of parts.join("\n\n").split(/(?<=\s)/)) {
       if (this.delayMs) await new Promise((r) => setTimeout(r, this.delayMs));
       yield { type: "text", text: word };

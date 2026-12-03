@@ -10,13 +10,14 @@ import { parseUtmCookie, sanitizeStudioCode } from "@/lib/intake";
 import { toQuizProduct } from "@/lib/quiz/products";
 import { saveQuizSchema } from "@/lib/quiz/schema";
 import { scoreQuiz } from "@/lib/quiz/score";
+import { novariType } from "@/lib/quiz/type";
 import { STUDIO_COOKIE, UTM_COOKIE } from "@/lib/states";
 
 export type SaveQuizState = { ok: true; email: string } | { ok: false; error: string };
 
 /**
  * Saves quiz results to an account and sends a magic link.
- * Stores only goal tags and the result list, never the raw answers.
+ * Stores goal tags, the result list, the Novari type and plan preferences. Never the health answers.
  */
 export async function saveQuizResults(input: unknown): Promise<SaveQuizState> {
   const parsed = saveQuizSchema.safeParse(input);
@@ -51,6 +52,7 @@ export async function saveQuizResults(input: unknown): Promise<SaveQuizState> {
     goalTags: outcome.goalTags,
     results: outcome.results.map(({ slug, reason }) => ({ slug, reason })),
     baselineLab: outcome.baselineLab,
+    profile: { type: novariType(answers).slug, timeline: answers.timeline, priorities: answers.priorities },
     state: answers.state,
     studio,
     utm: Object.keys(utm).length ? utm : null,

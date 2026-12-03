@@ -173,6 +173,8 @@ export const quizResults = pgTable("quiz_results", {
   goalTags: text("goal_tags").array().notNull(),
   results: jsonb("results").$type<{ slug: string; reason: string }[]>().notNull(),
   baselineLab: text("baseline_lab"),
+  /** The Novari type and plan preferences (timing, priorities). No health answers. */
+  profile: jsonb("profile").$type<{ type: string; timeline: string; priorities: string[] }>(),
   state: text("state"),
   studio: text("studio"),
   utm: jsonb("utm").$type<Record<string, string>>(),
@@ -237,7 +239,7 @@ export const chatMessages = pgTable(
     threadId: text("thread_id").notNull().references(() => chatThreads.id, { onDelete: "cascade" }),
     role: text("role", { enum: ["user", "assistant"] }).notNull(),
     content: text("content").notNull(),
-    citations: jsonb("citations").$type<{ slug: string; title: string }[]>(),
+    citations: jsonb("citations").$type<{ slug: string; title: string; markers?: number[] }[]>(),
     createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
   },
   (t) => [index("chat_messages_thread_idx").on(t.threadId)],
